@@ -1,0 +1,3510 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зангилаа — Амьдралын газрын зураг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #cdeeff;
+    --bg-soft: #f3fbff;
+    --panel: #ffffff;
+    --panel-raised: #fff2f9;
+    --line: #ffcce6;
+    --text: #3a2240;
+    --text-dim: #6e5277;
+    --text-faint: #a98bb0;
+    --accent: #ff2e86;
+    --accent-soft: #ff6fab;
+    --accent-dim: #ffdcec;
+    --lilac: #b476ff;
+    --lilac-dim: #f0e2ff;
+    --teal: #19c3a3;
+    --teal-dim: #d8f9f0;
+    --rose: #ff5177;
+    --rose-dim: #ffe1e8;
+    --amber: #ffab2e;
+    --amber-dim: #fff1d8;
+    --good: #2fd27a;
+    --warn: #ffcf6f;
+    --danger: #ff4d5e;
+    --sky: #2bb4ff;
+    --sky-dim: #e2f5ff;
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --radius: 22px;
+    --radius-sm: 16px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 10% 8%, rgba(255,46,134,0.22), transparent 42%),
+      radial-gradient(circle at 90% 15%, rgba(180,118,255,0.20), transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(43,180,255,0.25), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(255,171,46,0.18), transparent 40%),
+      linear-gradient(180deg, #d9f1ff 0%, #f3fbff 60%);
+    background-attachment: fixed;
+  }
+
+  #app { min-height: 100%; display: flex; flex-direction: column; position: relative; z-index: 1; }
+
+  /* ---------- Floating glossy 3D decorations ---------- */
+  .deco-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .deco-wrap {
+    position: absolute;
+    filter: drop-shadow(0 18px 30px rgba(180,30,120,0.22));
+    animation: decoFloat 7s ease-in-out infinite alternate;
+  }
+  @keyframes decoFloat {
+    0%   { transform: translateY(0) rotate(var(--rot-a, -6deg)); }
+    100% { transform: translateY(-22px) rotate(var(--rot-b, 6deg)); }
+  }
+  @keyframes decoSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes decoShimmer {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  .deco-orb {
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 26%, #ffffff 0%, rgba(255,255,255,0.75) 10%, var(--accent-soft) 38%, var(--accent) 70%, var(--rose) 100%);
+    box-shadow:
+      inset -14px -14px 26px rgba(120,0,60,0.25),
+      inset 10px 10px 18px rgba(255,255,255,0.65),
+      0 20px 34px -10px rgba(255,46,134,0.45);
+  }
+  .deco-orb.lilac {
+    background: radial-gradient(circle at 32% 26%, #ffffff 0%, rgba(255,255,255,0.75) 10%, #e4cfff 38%, var(--lilac) 70%, #9a4dff 100%);
+    box-shadow:
+      inset -14px -14px 26px rgba(70,0,120,0.22),
+      inset 10px 10px 18px rgba(255,255,255,0.65),
+      0 20px 34px -10px rgba(180,118,255,0.45);
+  }
+  .deco-orb.sky {
+    background: radial-gradient(circle at 32% 26%, #ffffff 0%, rgba(255,255,255,0.8) 10%, #bfe9ff 38%, var(--sky) 70%, #0a8ae0 100%);
+    box-shadow:
+      inset -14px -14px 26px rgba(0,60,110,0.22),
+      inset 10px 10px 18px rgba(255,255,255,0.7),
+      0 20px 34px -10px rgba(43,180,255,0.45);
+  }
+
+  .deco-bubble {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 70% 75%, rgba(255,160,210,0.35), transparent 40%),
+      radial-gradient(circle at 28% 22%, rgba(255,255,255,0.95), transparent 30%),
+      radial-gradient(circle at 60% 40%, rgba(180,220,255,0.25), rgba(255,255,255,0.05) 60%);
+    border: 1.5px solid rgba(255,255,255,0.8);
+    box-shadow:
+      inset 0 0 18px rgba(255,255,255,0.5),
+      0 18px 30px -12px rgba(43,180,255,0.35);
+    backdrop-filter: blur(1px);
+  }
+  .deco-bubble::after {
+    content: "";
+    position: absolute;
+    top: 14%; left: 20%;
+    width: 26%; height: 16%;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+
+  .deco-heart-wrap { width: 60px; height: 54px; }
+  .deco-heart { position: relative; width: 60px; height: 54px; }
+  .deco-heart::before, .deco-heart::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 30px;
+    width: 30px; height: 48px;
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, rgba(255,255,255,0.6) 12%, var(--accent-soft) 45%, var(--rose) 100%);
+    border-radius: 30px 30px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    box-shadow: inset -6px -6px 14px rgba(120,0,60,0.25), inset 4px 4px 10px rgba(255,255,255,0.7);
+  }
+  .deco-heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+  }
+
+  .deco-star {
+    width: 54px; height: 54px;
+    background: radial-gradient(circle at 32% 26%, #fff 0%, rgba(255,255,255,0.7) 10%, var(--amber) 55%, #e07d00 100%);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    box-shadow: inset -8px -8px 16px rgba(140,70,0,0.25), inset 6px 6px 12px rgba(255,255,255,0.6);
+    animation: decoFloat 7s ease-in-out infinite alternate, decoSpin 18s linear infinite;
+  }
+
+  .deco-ring {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--teal), var(--sky), var(--lilac), var(--accent), var(--teal));
+    -webkit-mask: radial-gradient(circle, transparent 55%, #000 58%);
+            mask: radial-gradient(circle, transparent 55%, #000 58%);
+    box-shadow: 0 18px 30px -12px rgba(25,195,163,0.4);
+    animation: decoFloat 8s ease-in-out infinite alternate, decoSpin 14s linear infinite;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(10px);
+    z-index: 30;
+    box-shadow: 0 2px 0 rgba(255,46,134,0.08);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 30% 30%, var(--accent-soft), var(--accent) 60%, var(--rose) 130%);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute; inset: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.15) inset;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+  }
+  .brand-name small {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--panel);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  nav.tabs button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); }
+  nav.tabs button.active {
+    background: var(--panel-raised);
+    color: var(--accent-soft);
+    box-shadow: 0 0 0 1px var(--line) inset;
+  }
+
+  .today-pill {
+    font-size: 0.74rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .view { display: none; animation: fade .25s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none; } }
+
+  h1.page-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .page-sub {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin: 0 0 26px;
+  }
+
+  /* ---------- Mind map view ---------- */
+  .map-wrap {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-wrap svg.connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .map-wrap svg.connectors path {
+    fill: none;
+    stroke: url(#connGrad);
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+
+  .map-grid {
+    position: relative;
+    width: 100%;
+    height: 560px;
+  }
+
+  .map-grid { perspective: 900px; }
+
+  .node {
+    position: absolute;
+    width: 168px;
+    transform: translate(-50%, -50%);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 20px -10px rgba(180,60,140,0.18);
+    will-change: transform;
+    transform-style: preserve-3d;
+  }
+  .node:hover {
+    border-color: var(--accent);
+    box-shadow: 0 18px 34px -12px rgba(255,46,134,0.4);
+    z-index: 3;
+  }
+  .node .node-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+  }
+  .node:hover .node-icon { transform: translateZ(18px) scale(1.12) rotate(-6deg); }
+  .node .node-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .node .node-meta {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+  }
+  .node.center {
+    width: 190px;
+    background: linear-gradient(160deg, var(--panel-raised), var(--panel));
+    border-color: var(--accent);
+    border-width: 2px;
+    box-shadow: 0 0 0 1px rgba(255,46,134,0.2), 0 20px 40px -18px rgba(255,46,134,0.4);
+    z-index: 2;
+    animation: nodeBreathe 4.5s ease-in-out infinite;
+  }
+  .node.center .node-title { font-size: 1.15rem; }
+  @keyframes nodeBreathe {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255,46,134,0.2), 0 20px 40px -18px rgba(255,46,134,0.4); }
+    50% { box-shadow: 0 0 0 1px rgba(255,46,134,0.32), 0 24px 46px -16px rgba(255,46,134,0.55); }
+  }
+
+  @media (max-width: 760px) {
+    .map-grid { height: auto; perspective: none; }
+    .map-wrap svg.connectors { display: none; }
+    .map-grid { display: flex; flex-direction: column; gap: 14px; }
+    .node { position: static; transform: none !important; width: 100%; }
+    .node:hover { transform: translateY(-2px) !important; }
+  }
+
+  /* ---------- Shared panel / card styles ---------- */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .panel + .panel { margin-top: 16px; }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .panel-head h2 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--panel-raised);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, transform .1s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: linear-gradient(160deg, var(--accent-soft), var(--accent));
+    color: #371b3d;
+    border: none;
+  }
+  .btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-dim);
+  }
+  .btn.ghost:hover { color: var(--text); background: var(--bg-soft); }
+  .btn.small { padding: 5px 10px; font-size: 0.74rem; border-radius: 8px; }
+  .btn.danger-ghost { color: var(--danger); }
+
+  input[type=text], input[type=date], input[type=time], textarea, select {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 70px; font-family: var(--font-body); }
+  label.field {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .form-row { margin-bottom: 12px; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 34px 10px;
+    color: var(--text-faint);
+    font-size: 0.86rem;
+  }
+
+  /* ---------- Tasks ---------- */
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .task-row:last-child { border-bottom: none; }
+  .check {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--text-faint);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s, background .15s;
+  }
+  .check.done { background: var(--good); border-color: var(--good); }
+  .check svg { width: 12px; height: 12px; opacity: 0; }
+  .check.done svg { opacity: 1; }
+  .check.pop { animation: checkPop .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes checkPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+  }
+
+  /* ---------- Confetti burst ---------- */
+  .confetti-layer {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 500;
+  }
+  .confetti-bit {
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 2px;
+    animation: confettiPop .75s ease-out forwards;
+  }
+  @keyframes confettiPop {
+    0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: var(--confetti-end) rotate(var(--confetti-spin)) scale(0.4); opacity: 0; }
+  }
+  .task-body { flex: 1; min-width: 0; }
+  .task-title { font-weight: 600; font-size: 0.92rem; }
+  .task-row.done .task-title { color: var(--text-faint); text-decoration: line-through; }
+  .task-meta { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .chip.high { background: var(--rose-dim); color: var(--rose); }
+  .chip.med { background: var(--amber-dim); color: var(--amber); }
+  .chip.low { background: var(--teal-dim); color: var(--teal); }
+  .chip.date { background: var(--bg-soft); color: var(--text-dim); text-transform: none; font-weight: 600; letter-spacing: 0; }
+
+  /* ---------- Habits ---------- */
+  .habit-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .habit-row:last-child { border-bottom: none; }
+  .habit-info { flex: 1; min-width: 0; }
+  .habit-name { font-weight: 600; font-size: 0.92rem; }
+  .habit-streak { font-size: 0.75rem; color: var(--accent-soft); margin-top: 2px; }
+  .habit-days { display: flex; gap: 6px; }
+  .day-dot {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.62rem;
+    color: var(--text-faint);
+    cursor: pointer;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .day-dot .dlabel { font-size: 0.58rem; }
+  .day-dot.on { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+  .day-dot.today { box-shadow: 0 0 0 1px var(--accent); }
+
+  /* ---------- Calendar ---------- */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .cal-head h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    font-weight: 700;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+  }
+  .cal-cell {
+    aspect-ratio: 1 / 0.82;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .cal-cell.pad { background: transparent; border-color: transparent; cursor: default; }
+  .cal-cell.today { border-color: var(--accent); }
+  .cal-daynum { font-size: 0.74rem; font-weight: 700; color: var(--text-dim); }
+  .cal-cell.today .cal-daynum { color: var(--accent-soft); }
+  .cal-evt {
+    font-size: 0.62rem;
+    background: var(--lilac-dim);
+    color: var(--lilac);
+    padding: 1px 5px;
+    border-radius: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .upcoming-list { margin-top: 18px; }
+  .evt-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .evt-row:last-child { border-bottom: none; }
+  .evt-date-badge {
+    width: 44px; text-align: center;
+    background: var(--bg-soft);
+    border-radius: 8px;
+    padding: 5px 0;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .evt-date-badge b { display: block; font-size: 0.95rem; color: var(--text); }
+
+  /* ---------- Journal ---------- */
+  .journal-entry {
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .journal-entry:last-child { border-bottom: none; }
+  .journal-date { font-size: 0.72rem; color: var(--accent-soft); font-weight: 700; margin-bottom: 4px; }
+  .journal-text { font-size: 0.88rem; color: var(--text-dim); white-space: pre-wrap; }
+
+  /* ---------- Notebook (journal) ---------- */
+  .notebook-wrap {
+    position: relative;
+    display: flex;
+    margin: 4px 0 20px;
+    perspective: 1800px;
+  }
+  .notebook-spiral {
+    width: 26px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #f3e3ec, #ffe9f3);
+    border: 1px solid var(--line);
+    border-right: none;
+    border-radius: var(--radius) 0 0 var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 18px 0;
+  }
+  .notebook-spiral span {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--accent-dim) 55%, #e8b9cf 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,46,134,0.25), 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .notebook-body {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background:
+      repeating-linear-gradient(var(--bg-soft), var(--bg-soft) 27px, var(--line) 28px),
+      linear-gradient(90deg, rgba(255,46,134,0.10) 38px, transparent 40px),
+      var(--panel);
+    border: 1px solid var(--line);
+    border-left: none;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 22px 22px 22px 32px;
+    box-shadow: 0 14px 30px -16px rgba(180,60,140,0.3);
+    overflow: hidden;
+  }
+  .notebook-tabs {
+    display: flex;
+    gap: 8px;
+    margin: -22px -22px 18px -32px;
+    padding: 14px 22px 0 32px;
+  }
+  .notebook-tab {
+    appearance: none; cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-bottom: 2px solid transparent;
+    padding: 9px 16px;
+    border-radius: 12px 12px 0 0;
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .notebook-tab.active {
+    background: var(--panel);
+    color: var(--accent);
+    border-color: var(--accent) var(--accent) var(--panel) var(--accent);
+  }
+  .notebook-tab:not(.active):hover { color: var(--accent-soft); }
+
+  .notebook-page {
+    transform-origin: left center;
+    backface-visibility: hidden;
+  }
+  .notebook-page.flipping { animation: pageFlip .5s ease; }
+  @keyframes pageFlip {
+    0%   { transform: rotateY(0deg); opacity: 1; }
+    45%  { transform: rotateY(-80deg); opacity: 0.4; }
+    46%  { transform: rotateY(80deg); }
+    100% { transform: rotateY(0deg); opacity: 1; }
+  }
+
+  .notebook-pager {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  .notebook-pager .btn { padding: 6px 12px; }
+  .notebook-leaf .journal-entry { border-bottom: none; padding: 0; }
+  .notebook-leaf .journal-date { font-size: 0.8rem; }
+
+  /* ---------- Time blocks ---------- */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.74rem; color: var(--text-dim);
+    background: var(--bg-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .legend-item.active { border-color: currentColor; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 6px 10px;
+  }
+  .block-hour {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    text-align: right;
+    padding-top: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .block-cell {
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: transform .08s;
+  }
+  .block-cell:hover { transform: scale(1.01); border-color: var(--accent); }
+
+  .summary-bar {
+    display: flex;
+    height: 26px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 14px 0 6px;
+    background: var(--bg-soft);
+  }
+  .summary-bar div { height: 100%; }
+  .summary-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.76rem; color: var(--text-dim); }
+  .summary-legend span.sw { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+
+  .insight-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--amber-dim);
+    border: 1px solid rgba(255,210,122,0.25);
+    font-size: 0.84rem;
+    color: var(--amber);
+    line-height: 1.55;
+  }
+
+  /* ---------- Team / collaboration ---------- */
+  .proto-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sky-dim);
+    border: 1px solid rgba(122,184,255,0.3);
+    color: var(--sky);
+    font-size: 0.8rem;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 18px;
+  }
+  .team-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: border-color .15s;
+  }
+  .team-card:hover { border-color: var(--sky); }
+  .team-avatar {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--sky-dim);
+    color: var(--sky);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .team-card-info { flex: 1; min-width: 0; }
+  .team-card-name { font-weight: 600; font-size: 0.92rem; }
+  .team-card-meta { font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
+
+  .team-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .invite-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--bg-soft);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+  .invite-box code {
+    flex: 1;
+    font-size: 0.78rem;
+    color: var(--sky);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .member-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px 5px 5px;
+    font-size: 0.78rem;
+    margin: 0 6px 6px 0;
+  }
+  .member-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--sky-dim);
+    color: var(--sky);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .shared-task-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.86rem;
+  }
+  .shared-task-row:last-child { border-bottom: none; }
+  .shared-task-row.done span.stt { color: var(--text-faint); text-decoration: line-through; }
+
+  .chat-panel {
+    display: flex;
+    flex-direction: column;
+    height: 380px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chat-msg { display: flex; gap: 8px; max-width: 80%; }
+  .chat-msg .bubble {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px 12px 12px 3px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+  .chat-msg.mine { align-self: flex-end; flex-direction: row-reverse; }
+  .chat-msg.mine .bubble {
+    background: linear-gradient(160deg, var(--accent-soft), var(--accent));
+    color: #371b3d;
+    border: none;
+    border-radius: 12px 12px 3px 12px;
+  }
+  .chat-msg .msg-meta {
+    display: block;
+    font-size: 0.64rem;
+    opacity: 0.65;
+    margin-top: 3px;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .chat-input-row input { flex: 1; }
+
+  /* ---------- modal ---------- */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(8,10,16,0.6);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 30px 60px -20px rgba(180,40,120,0.35);
+  }
+  .modal h3 {
+    font-family: var(--font-display);
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  ::selection { background: var(--accent-dim); color: var(--accent-soft); }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    padding: 30px 20px 10px;
+  }
+
+  /* ================= Companion avatar widget ================= */
+  .avatar-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: minmax(170px, 220px) 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 680px) {
+    .avatar-panel { grid-template-columns: 1fr; }
+  }
+
+  .avatar-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .avatar-pill {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.72rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--panel-raised);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .avatar-stage {
+    position: relative;
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--accent-dim) 0%, var(--lilac-dim) 55%, var(--panel) 100%);
+    border: 1px solid var(--line);
+    padding: 10px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .avatar-particle-layer {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .avatar-vitality-tag {
+    position: relative; z-index: 3;
+    margin-bottom: 2px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    background: var(--rose-dim);
+    color: var(--rose);
+    text-align: center;
+  }
+  .avatar-motion-box {
+    width: 148px; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .avatar-motion-box svg { width: 100%; height: 100%; overflow: visible; }
+
+  @keyframes glowUpFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.015); }
+  }
+  @keyframes growingBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes neutralIdle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(1px) rotate(0.4deg); }
+  }
+  .anim-glow-up { animation: glowUpFloat 2.6s ease-in-out infinite; }
+  .anim-growing { animation: growingBounce 3s ease-in-out infinite; }
+  .anim-neutral { animation: neutralIdle 4s ease-in-out infinite; }
+  .anim-tired { animation: tiredSlump 4.2s ease-in-out infinite; }
+  .anim-sick { animation: sickWobble 2.1s ease-in-out infinite; }
+  @keyframes tiredSlump {
+    0%, 100% { transform: translateY(2px) rotate(-2deg); }
+    50% { transform: translateY(5px) rotate(-0.8deg); }
+  }
+  @keyframes sickWobble {
+    0%, 100% { transform: translateY(4px) rotate(-3deg); }
+    50% { transform: translateY(7px) rotate(2.5deg); }
+  }
+  @keyframes floatUpFade {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-70px) scale(1.1); opacity: 0; }
+  }
+  .avatar-particle {
+    position: absolute;
+    font-size: 16px;
+    animation: floatUpFade 1.1s ease-out forwards;
+    z-index: 4;
+  }
+
+  .avatar-speech {
+    position: relative; z-index: 3;
+    margin-top: 8px;
+    width: 100%;
+    border-radius: 14px;
+    padding: 9px 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    min-height: 2.6em;
+  }
+
+  .avatar-side { display: flex; flex-direction: column; gap: 12px; }
+  .avatar-energy-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: var(--text-dim); margin-bottom: 6px;
+  }
+  .avatar-energy-bar {
+    width: 100%; height: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .avatar-energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--lilac));
+    border-radius: 999px;
+    transition: width .4s ease;
+  }
+  .avatar-xp-fill {
+    background: linear-gradient(90deg, var(--amber), var(--teal));
+  }
+  .avatar-states {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .avatar-state-btn {
+    appearance: none; cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--panel-raised);
+    color: var(--text-dim);
+    border-radius: 10px;
+    padding: 8px 2px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-align: center;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .avatar-state-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .avatar-note {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="deco-layer" aria-hidden="true">
+  <div class="deco-wrap" style="top:8%; left:6%; --rot-a:-8deg; --rot-b:4deg; animation-duration:7.5s;">
+    <div class="deco-orb"></div>
+  </div>
+  <div class="deco-wrap" style="top:14%; right:7%; --rot-a:6deg; --rot-b:-5deg; animation-duration:6.5s; animation-delay:.6s;">
+    <div class="deco-bubble"></div>
+  </div>
+  <div class="deco-wrap" style="top:46%; left:2%; --rot-a:-4deg; --rot-b:7deg; animation-duration:8s; animation-delay:1.2s;">
+    <div class="deco-orb lilac" style="width:56px;height:56px;"></div>
+  </div>
+  <div class="deco-wrap" style="bottom:16%; left:10%; --rot-a:-10deg; --rot-b:6deg; animation-duration:7s; animation-delay:.3s;">
+    <div class="deco-heart-wrap"><div class="deco-heart"></div></div>
+  </div>
+  <div class="deco-wrap" style="bottom:10%; right:9%; --rot-a:4deg; --rot-b:-6deg; animation-duration:9s; animation-delay:.9s;">
+    <div class="deco-star"></div>
+  </div>
+  <div class="deco-wrap" style="top:60%; right:4%; --rot-a:-5deg; --rot-b:5deg; animation-duration:6.8s; animation-delay:1.5s;">
+    <div class="deco-ring"></div>
+  </div>
+  <div class="deco-wrap" style="top:30%; right:22%; --rot-a:8deg; --rot-b:-4deg; animation-duration:5.8s; animation-delay:.2s;">
+    <div class="deco-bubble" style="width:46px;height:46px;"></div>
+  </div>
+  <div class="deco-wrap" style="bottom:28%; left:30%; --rot-a:-6deg; --rot-b:8deg; animation-duration:9.5s; animation-delay:1.8s;">
+    <div class="deco-orb sky" style="width:44px;height:44px;"></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand" onclick="go('map')">
+      <div class="brand-mark"></div>
+      <div class="brand-name">Зангилаа<small>Life map</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="map" class="active">Газрын зураг</button>
+      <button data-view="school">Сургууль</button>
+      <button data-view="work">Ажил</button>
+      <button data-view="personal">Хувийн амьдрал</button>
+      <button data-view="finance">Санхүү</button>
+      <button data-view="tasks">Төлөвлөгөө</button>
+      <button data-view="calendar">Хуанли</button>
+      <button data-view="team">Баг</button>
+      <button data-view="assistant">AI Туслах</button>
+    </nav>
+    <div class="today-pill" id="todayPill"></div>
+  </div>
+
+  <main>
+
+    <!-- MAP VIEW -->
+    <section class="view active" id="view-map">
+      <h1 class="page-title">Өнөөдрийн газрын зураг</h1>
+      <p class="page-sub">Бүх зүйл нэг цэгээс эхэлнэ — дараа нь хаашаа ч хамаагүй салбарлана.</p>
+
+      <!-- COMPANION AVATAR WIDGET -->
+      <div class="avatar-panel">
+        <div class="avatar-stage">
+          <div class="avatar-particle-layer" id="avatarParticleLayer"></div>
+          <div class="avatar-vitality-tag" id="avatarVitalityTag">Цэх нуруу • Эрүүл өнгө & Гэрэлтэлт</div>
+          <div class="avatar-motion-box anim-glow-up" id="avatarMotionBox">
+            <svg id="avatarSvg" viewBox="0 0 220 235" role="img" aria-label="Хүний төрхтэй Glow-Up Дүр">
+              <defs>
+                <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+                  <stop id="auraStop1" offset="0%" stop-color="#f472b6" stop-opacity="0.48" />
+                  <stop id="auraStop2" offset="65%" stop-color="#c084fc" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="outfitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop id="outfitStop1" offset="0%" stop-color="#a855f7" />
+                  <stop id="outfitStop2" offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop id="hairStop1" offset="0%" stop-color="#4c1d95" />
+                  <stop id="hairStop2" offset="100%" stop-color="#be185d" />
+                </linearGradient>
+              </defs>
+
+              <circle id="svgAura" cx="110" cy="118" r="100" fill="url(#auraGrad)" opacity="0.95" />
+              <path id="svgBackHair" d="M58 94 Q44 156 62 190 L158 190 Q176 156 162 94 Q152 52 110 52 Q68 52 58 94 Z" fill="url(#hairGrad)" />
+              <path id="svgHairShine" d="M72 78 Q110 64 148 78" stroke="#fbcfe8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85" />
+
+              <g id="svgPostureGroup" style="transition: transform 0.45s ease;">
+                <g id="svgBodyGroup">
+                  <path id="svgOutfit" d="M70 152 Q110 140 150 152 L160 212 L60 212 Z" fill="url(#outfitGrad)" />
+                  <path id="svgCollar" d="M92 150 L110 166 L128 150" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <circle id="svgBrooch" cx="110" cy="168" r="4.5" fill="#fde047" />
+                </g>
+                <rect id="svgNeck" x="99" y="130" width="22" height="24" rx="10" fill="#ffe6de" />
+                <g id="svgFaceGroup">
+                  <ellipse id="svgHead" cx="110" cy="96" rx="40" ry="43" fill="#ffe8e0" />
+                  <ellipse id="svgCheekL" cx="81" cy="105" rx="8.5" ry="4.8" fill="#fb7185" opacity="0.68" />
+                  <ellipse id="svgCheekR" cx="139" cy="105" rx="8.5" ry="4.8" fill="#fb7185" opacity="0.68" />
+                  <g id="svgDarkCircles" opacity="0">
+                    <path d="M84 101 Q93 106 101 101" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7" />
+                    <path d="M119 101 Q127 106 136 101" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7" />
+                    <ellipse cx="93" cy="100" rx="7" ry="2.5" fill="#64748b" opacity="0.25" />
+                    <ellipse cx="127" cy="100" rx="7" ry="2.5" fill="#64748b" opacity="0.25" />
+                  </g>
+                  <path id="svgBangs" d="M70 89 Q74 46 110 46 Q146 46 150 89 Q131 68 110 74 Q89 68 70 89 Z" fill="url(#hairGrad)" />
+                  <g id="svgAccessory">
+                    <polygon points="91,48 100,30 110,44 120,30 129,48" fill="#facc15" stroke="#eab308" stroke-width="1.5" stroke-linejoin="round" />
+                    <circle cx="110" cy="41" r="2.5" fill="#ec4899" />
+                  </g>
+                  <g id="svgEyes"></g>
+                  <path id="svgBrowL" d="M83 81 Q93 75 102 81" stroke="#311042" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                  <path id="svgBrowR" d="M118 81 Q127 75 137 81" stroke="#311042" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                  <path id="svgMouth" d="M96 112 Q110 127 124 112 Z" fill="#f43f5e" />
+                  <g id="svgSickProps" opacity="0">
+                    <rect x="114" y="64" width="22" height="9" rx="3" transform="rotate(14 125 68)" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                    <line x1="122" y1="66" x2="120" y2="72" stroke="#d97706" stroke-width="1.2" />
+                    <line x1="127" y1="67" x2="125" y2="73" stroke="#d97706" stroke-width="1.2" />
+                    <line x1="112" y1="117" x2="146" y2="129" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+                    <line x1="118" y1="119" x2="136" y2="125.5" stroke="#ef4444" stroke-width="2" />
+                    <circle cx="147" cy="129.5" r="3.5" fill="#ef4444" />
+                  </g>
+                  <path id="svgSweat" d="M156 82 Q162 94 156 99 Q150 94 156 82 Z" fill="#38bdf8" opacity="0" />
+                </g>
+              </g>
+
+              <text id="svgSparkle1" x="22" y="54" font-size="18" opacity="1">✨</text>
+              <text id="svgSparkle2" x="176" y="50" font-size="18" opacity="1">💖</text>
+              <text id="svgSparkle3" x="178" y="166" font-size="16" opacity="1">🌟</text>
+            </svg>
+          </div>
+          <div class="avatar-speech" id="avatarSpeech">"Сайн байна уу! Өнөөдрийн анхны даалгавраа дуусгаад надтай хамт гэрэлтээрэй ✨"</div>
+        </div>
+
+        <div class="avatar-side">
+          <div class="avatar-top-row">
+            <span class="avatar-pill" id="avatarLevelPill">LVL 1</span>
+            <span class="avatar-pill" id="avatarStreakPill">🔥 0 өдөр</span>
+          </div>
+          <div>
+            <div class="avatar-energy-label"><span>Эрч хүч</span><span id="avatarEnergyLabel">0 / 100</span></div>
+            <div class="avatar-energy-bar"><div class="avatar-energy-fill" id="avatarEnergyFill" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="avatar-energy-label"><span>Түвшин</span><span id="avatarXpLabel">0 / 120 XP</span></div>
+            <div class="avatar-energy-bar avatar-xp-bar"><div class="avatar-energy-fill avatar-xp-fill" id="avatarXpFill" style="width:0%"></div></div>
+          </div>
+          <div class="avatar-states">
+            <button class="avatar-state-btn" data-state-btn="glow_up" onclick="setAvatarState('glow_up')">✨ Гэрэлтэж</button>
+            <button class="avatar-state-btn" data-state-btn="growing" onclick="setAvatarState('growing')">🌱 Өсөлт</button>
+            <button class="avatar-state-btn" data-state-btn="neutral" onclick="setAvatarState('neutral')">🌸 Энгийн</button>
+            <button class="avatar-state-btn" data-state-btn="tired" onclick="setAvatarState('tired')">😮‍💨 Ядарсан</button>
+            <button class="avatar-state-btn" data-state-btn="sick" onclick="setAvatarState('sick')">🤒 Туйлдсан</button>
+          </div>
+          <p class="avatar-note">Энэ дүр чиний өнөөдрийн даалгавар, дадлын гүйцэтгэлийг тусгаж амьдардаг — даалгавраа дуусгах тусам улам гэрэлтэнэ.</p>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <svg class="connectors" id="connectors">
+          <defs>
+            <linearGradient id="connGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9966"/>
+              <stop offset="1" stop-color="#b2a4ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="map-grid" id="mapGrid"></div>
+      </div>
+    </section>
+
+    <!-- TASKS VIEW -->
+    <section class="view" id="view-tasks">
+      <h1 class="page-title">Төлөвлөгөө</h1>
+      <p class="page-sub">Өдөр, маргааш, долоо хоног, сар, жилээр зорилтоо хар.</p>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Нэмэх</h2>
+        </div>
+        <div class="form-row">
+          <input type="text" id="taskInput" placeholder="Жишээ: Маркетингийн даалгавраа дуусгах">
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field">Чухал байдал</label>
+            <select id="taskPriority">
+              <option value="high">Өндөр</option>
+              <option value="med" selected>Дунд</option>
+              <option value="low">Бага</option>
+            </select>
+          </div>
+          <div>
+            <label class="field">Огноо</label>
+            <input type="date" id="taskDate">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field">Бодол/тэмдэглэл (сонголттой)</label>
+          <textarea id="taskNote" placeholder="Энэ зорилттой холбоотой бодлоо энд бичиж болно..." style="min-height:50px;"></textarea>
+        </div>
+        <button class="btn primary" onclick="addTask()">+ Зорилт нэмэх</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Хугацаагаар шүүх</h2>
+        </div>
+        <div class="legend" id="taskRangeTabs"></div>
+        <div id="taskListActive"></div>
+        <div style="margin-top:18px;">
+          <div class="panel-head"><h2 style="font-size:0.95rem; color:var(--text-dim);">Хийгдсэн</h2></div>
+          <div id="taskListDone"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL LIFE HUB -->
+    <section class="view" id="view-personal">
+      <h1 class="page-title">Хувийн амьдрал</h1>
+      <p class="page-sub">Сэтгэл санаа, дадал, тэмдэглэл — бүгд нэг дэвтэр шиг.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Өнөөдрийн сэтгэл санаа</h2></div>
+        <div id="moodPicker" style="display:flex; gap:10px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Шинэ дадал нэмэх</h2></div>
+        <div class="form-row" style="display:flex; gap:10px;">
+          <input type="text" id="habitInput" placeholder="Жишээ: 20 минут унших">
+          <button class="btn primary" onclick="addHabit()" style="flex-shrink:0;">+ Нэмэх</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Долоо хоногийн явц</h2></div>
+        <div id="habitList"></div>
+      </div>
+
+      <div class="notebook-wrap">
+        <div class="notebook-spiral">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="notebook-body">
+          <div class="notebook-tabs">
+            <button class="notebook-tab active" id="notebookTabWrite" onclick="showNotebookPage('write')">Шинэ хуудас</button>
+            <button class="notebook-tab" id="notebookTabArchive" onclick="showNotebookPage('archive')">Хуучин хуудас</button>
+          </div>
+
+          <div class="notebook-page" id="notebookPageWrite">
+            <h2 style="margin-top:0;">Өнөөдрийн тэмдэглэл</h2>
+            <div class="form-row">
+              <label class="field">Өнөөдөр юунд талархаж байна?</label>
+              <input type="text" id="journalGrateful" placeholder="Жишээ: Найзынхаа тусламж">
+            </div>
+            <div class="form-row">
+              <label class="field">Өнөөдөр хийж чадсан 3 зүйл</label>
+              <input type="text" id="journalDone" placeholder="Жишээ: Даалгавраа дуусгав, дэлгүүрт очив, уншив">
+            </div>
+            <div class="form-row">
+              <label class="field">Юу хэцүү байсан бэ? (сонголттой)</label>
+              <textarea id="journalInput" placeholder="Чөлөөтэй бич..."></textarea>
+            </div>
+            <div class="form-row">
+              <label class="field">Зураг хавсаргах (олон зураг сонгож болно)</label>
+              <input type="file" id="journalImages" accept="image/*" multiple>
+            </div>
+            <button class="btn primary" onclick="addJournal()">Хуудас хадгалах</button>
+          </div>
+
+          <div class="notebook-page" id="notebookPageArchive" style="display:none;">
+            <div class="notebook-pager">
+              <button class="btn ghost small" onclick="navigateJournal(1)">‹ Өмнөх</button>
+              <span id="journalPagerLabel">0 / 0</span>
+              <button class="btn ghost small" onclick="navigateJournal(-1)">Дараах ›</button>
+            </div>
+            <div id="journalList" class="notebook-leaf"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="cursor:pointer;" onclick="go('timeblocks')">
+        <div class="panel-head">
+          <h2>Цагийн блок руу очих</h2>
+          <span class="btn ghost small">Нээх ›</span>
+        </div>
+        <p class="page-sub" style="margin:0;">Чөлөөт цагаа хаашаа зарцуулж байгаагаа хянах хэсэг.</p>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section class="view" id="view-calendar">
+      <h1 class="page-title">Хуанли</h1>
+      <p class="page-sub">Уулзалт, дэд даалгавар, чухал өдрүүдээ бүртгэ.</p>
+      <div class="panel">
+        <div class="cal-head">
+          <div class="cal-nav">
+            <button class="btn small" onclick="calShift(-1)">‹</button>
+            <button class="btn small" onclick="calShift(1)">›</button>
+          </div>
+          <h2 id="calMonthLabel"></h2>
+          <button class="btn small primary" onclick="openEventModal()">+ Үйл явдал</button>
+        </div>
+        <div class="cal-grid" id="calDow"></div>
+        <div class="cal-grid" id="calGrid" style="margin-top:4px;"></div>
+      </div>
+      <div class="panel upcoming-list">
+        <div class="panel-head"><h2>Удахгүй болох</h2></div>
+        <div id="upcomingList"></div>
+      </div>
+    </section>
+
+    <!-- SCHOOL VIEW -->
+    <section class="view" id="view-school">
+      <h1 class="page-title">Сургууль</h1>
+      <p class="page-sub">Хуваарь, даалгавар, хичээлийн тэмдэглэл, клубын арга хэмжээ.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Даалгавар / Assignment</h2></div>
+        <div class="form-grid">
+          <input type="text" id="asgSubject" placeholder="Хичээл (жишээ: Marketing 101)">
+          <input type="text" id="asgTitle" placeholder="Даалгаврын нэр">
+          <input type="date" id="asgDeadline">
+        </div>
+        <button class="btn primary" onclick="addAssignment()">+ Нэмэх</button>
+        <div style="margin-top:14px;" id="assignmentList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Хичээлийн хуваарь</h2></div>
+        <div class="form-grid">
+          <select id="schDay">
+            <option>Даваа</option><option>Мягмар</option><option>Лхагва</option><option>Пүрэв</option><option>Баасан</option><option>Бямба</option>
+          </select>
+          <input type="text" id="schSubject" placeholder="Хичээлийн нэр">
+          <input type="time" id="schTime">
+        </div>
+        <button class="btn small" onclick="addScheduleItem()">+ Хуваарьт нэмэх</button>
+        <div style="margin-top:14px;" id="scheduleList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Хичээлийн тэмдэглэл (дэвтэр)</h2></div>
+        <div class="form-row">
+          <input type="text" id="noteSubject" placeholder="Хичээл">
+        </div>
+        <div class="form-row">
+          <textarea id="noteText" placeholder="Лекцийн гол санааг энд бич..."></textarea>
+        </div>
+        <div class="form-row">
+          <label class="field">Зураг хавсаргах (сонголттой)</label>
+          <input type="file" id="noteImage" accept="image/*">
+        </div>
+        <button class="btn primary" onclick="addLectureNote()">Хадгалах</button>
+        <div style="margin-top:14px;" id="lectureNoteList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Клуб / Онцгой арга хэмжээ</h2>
+          <button class="btn small primary" onclick="openEventModal(null,'club')">+ Нэмэх</button>
+        </div>
+        <div id="schoolEventList"></div>
+      </div>
+    </section>
+
+    <!-- WORK VIEW -->
+    <section class="view" id="view-work">
+      <h1 class="page-title">Ажил</h1>
+      <p class="page-sub">Бизнес сонгож, тэргүүлэх зорилт, захиалга, маркетингаа нэг дор удирд.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Бизнес</h2></div>
+        <div id="businessChips" style="margin-bottom:10px;"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newBusinessInput" placeholder="Нэр (жишээ: PETAL store / Сургуулийн төсөл)">
+          <select id="newBusinessType" style="width:170px; flex-shrink:0;">
+            <option value="business">Бизнес</option>
+            <option value="project">Бусад ажил/төсөл</option>
+          </select>
+          <button class="btn small" onclick="addBusiness()" style="flex-shrink:0;">+ Нэмэх</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Энэ долоо хоногийн тэргүүлэх 3-5 ажил</h2></div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="priorityInput" placeholder="Жишээ: Шинэ бүтээгдэхүүний зураг авах">
+          <button class="btn small" onclick="addPriority()" style="flex-shrink:0;">+</button>
+        </div>
+        <div id="priorityList"></div>
+      </div>
+
+      <div class="panel" id="panelOrders">
+        <div class="panel-head"><h2>Захиалгын хяналт</h2></div>
+        <div class="form-grid">
+          <input type="text" id="ordCustomer" placeholder="Харилцагч (IG/TikTok нэр)">
+          <input type="text" id="ordItems" placeholder="Бараа (жишээ: зүүлт x2)">
+          <input type="text" id="ordAmount" placeholder="Нийт дүн (₮)">
+        </div>
+        <div class="form-grid">
+          <select id="ordPayment">
+            <option value="unpaid">Төлөгдөөгүй</option>
+            <option value="deposit">Урьдчилгаа төлсөн</option>
+            <option value="paid">Бүтэн төлсөн</option>
+          </select>
+          <select id="ordStatus">
+            <option value="new">🆕 Шинэ</option>
+            <option value="prep">🧵 Бэлтгэгдэж байна</option>
+            <option value="ready">📦 Бэлэн болсон</option>
+            <option value="delivering">🚚 Хүргэгдэж байна</option>
+            <option value="done">✅ Дууссан</option>
+            <option value="cancelled">❌ Цуцлагдсан</option>
+          </select>
+          <input type="date" id="ordDeliveryDate">
+        </div>
+        <button class="btn primary" onclick="addOrder()">+ Захиалга нэмэх</button>
+        <div style="margin-top:14px;" id="orderList"></div>
+      </div>
+
+      <div class="panel" id="panelContent">
+        <div class="panel-head"><h2>Маркетинг / Контентийн санаа</h2></div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="date" id="contentDate">
+          <input type="text" id="contentIdea" placeholder="Жишээ: Шинэ бүтээгдэхүүний reel">
+          <button class="btn small" onclick="addContentIdea()" style="flex-shrink:0;">+</button>
+        </div>
+        <div id="contentList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Судалгааны тэмдэглэл</h2></div>
+        <div class="form-row">
+          <textarea id="researchInput" placeholder="Судлах шаардлагатай зүйл, олдвор, дүгнэлт..."></textarea>
+        </div>
+        <button class="btn small" onclick="addResearchNote()">+ Нэмэх</button>
+        <div style="margin-top:12px;" id="researchList"></div>
+      </div>
+    </section>
+
+    <!-- FINANCE VIEW -->
+    <section class="view" id="view-finance">
+      <h1 class="page-title">Санхүү</h1>
+      <p class="page-sub">Орлого, зарлага, төсөв, хуримтлалын зорилго.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Гүйлгээ нэмэх</h2></div>
+        <div class="form-grid">
+          <select id="txType">
+            <option value="expense">Зарлага</option>
+            <option value="income">Орлого</option>
+          </select>
+          <input type="text" id="txAmount" placeholder="Дүн (₮)">
+          <input type="text" id="txCategory" placeholder="Категори (жишээ: Материал)">
+        </div>
+        <button class="btn primary" onclick="addTransaction()">+ Нэмэх</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Энэ сарын байдал</h2></div>
+        <div class="form-grid" id="financeSummaryTiles" style="margin-bottom:0;"></div>
+        <div class="summary-bar" id="financeCatBar"></div>
+        <div class="summary-legend" id="financeCatLegend"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Сүүлийн гүйлгээнүүд</h2></div>
+        <div id="transactionList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Сарын төсөв</h2></div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="budgetCategory" placeholder="Категори">
+          <input type="text" id="budgetLimit" placeholder="Хязгаар (₮)">
+          <button class="btn small" onclick="addBudget()" style="flex-shrink:0;">+</button>
+        </div>
+        <div id="budgetList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Хуримтлалын зорилго</h2></div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="goalName" placeholder="Зорилго (жишээ: Шинэ тоног төхөөрөмж)">
+          <input type="text" id="goalTarget" placeholder="Дүн (₮)">
+          <button class="btn small" onclick="addSavingsGoal()" style="flex-shrink:0;">+</button>
+        </div>
+        <div id="goalList"></div>
+      </div>
+    </section>
+
+    <!-- TIME BLOCKS VIEW -->
+    <section class="view" id="view-timeblocks">
+      <h1 class="page-title">Цагийн блок</h1>
+      <p class="page-sub">Чөлөөт цаг хаашаа зарцуулагдаж байгааг нэг харцаар харах — энэ бол чиний гол асуудлыг шийдэх хэсэг.</p>
+      <div class="panel">
+        <div class="cal-head">
+          <div class="cal-nav">
+            <button class="btn small" onclick="tbShiftDay(-1)">‹</button>
+            <button class="btn small" onclick="tbShiftDay(1)">›</button>
+          </div>
+          <h2 id="tbDateLabel"></h2>
+          <button class="btn small ghost" onclick="tbToday()">Өнөөдөр</button>
+        </div>
+        <div class="legend" id="catLegend"></div>
+        <div class="blocks-grid" id="blocksGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Өдрийн задаргаа</h2></div>
+        <div class="summary-bar" id="summaryBar"></div>
+        <div class="summary-legend" id="summaryLegend"></div>
+        <div class="insight-box" id="insightBox"></div>
+      </div>
+    </section>
+
+    <!-- TEAM VIEW -->
+    <section class="view" id="view-team">
+      <h1 class="page-title">Баг / Хамтын төсөл</h1>
+      <p class="page-sub">Багийн гишүүдтэйгээ зорилтоо хуваалцаж, шууд чатлаарай.</p>
+      <div class="proto-banner">⚠ Энэ хэсэг одоогоор прототип — зурвас, гишүүд зөвхөн энэ төхөөрөмж дээр хадгалагдана. Бусад хүн жинхэнэ дээрээс нэвтэрч ашиглахын тулд дараагийн шатанд backend холбоно.</div>
+
+      <div id="teamListWrap">
+        <div class="panel">
+          <div class="panel-head"><h2>Шинэ баг үүсгэх</h2></div>
+          <div class="form-row" style="display:flex; gap:10px;">
+            <input type="text" id="teamNameInput" placeholder="Жишээ: PETAL store багийн төсөл">
+            <button class="btn primary" onclick="createTeam()" style="flex-shrink:0;">+ Үүсгэх</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Миний багууд</h2></div>
+          <div id="teamList"></div>
+        </div>
+      </div>
+
+      <div id="teamDetailWrap" style="display:none;">
+        <div class="panel">
+          <div class="team-detail-head">
+            <button class="btn ghost small" onclick="closeTeamDetail()">‹ Багийн жагсаалт руу</button>
+            <button class="btn danger-ghost small" onclick="deleteTeam()">Багийг устгах</button>
+          </div>
+          <h2 id="teamDetailName" style="font-family:var(--font-display); font-size:1.2rem; margin:0 0 14px;"></h2>
+
+          <label class="field">Урилгын линк</label>
+          <div class="invite-box">
+            <code id="inviteLink"></code>
+            <button class="btn small" onclick="copyInviteLink()">Хуулах</button>
+          </div>
+
+          <label class="field">Гишүүд</label>
+          <div id="memberChips" style="margin-bottom:10px;"></div>
+          <div style="display:flex; gap:8px; margin-bottom:4px;">
+            <input type="text" id="memberNameInput" placeholder="Гишүүний нэр (демо)">
+            <button class="btn small" onclick="addMember()" style="flex-shrink:0;">Нэмэх</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Хамтын зорилтууд</h2>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="sharedTaskInput" placeholder="Хамтын зорилт нэмэх">
+            <button class="btn small" onclick="addSharedTask()" style="flex-shrink:0;">+</button>
+          </div>
+          <div id="sharedTaskList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Чат</h2></div>
+          <div class="chat-panel">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" placeholder="Зурвас бичих..." onkeydown="if(event.key==='Enter') sendChat();">
+              <button class="btn primary small" onclick="sendChat()">Илгээх</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT VIEW -->
+    <section class="view" id="view-assistant">
+      <h1 class="page-title">AI Туслах</h1>
+      <p class="page-sub">Цаг төлөвлөлт, зорилго, дадлынхаа талаар чөлөөтэй ярилц — энэ бол үнэгүй, тусдаа API түлхүүр шаардахгүй.</p>
+      <div class="panel">
+        <button class="btn primary" onclick="runWeeklyAnalysis()">📊 Долоо хоногийн явцыг дүгнээд төлөвлөгөө гаргуулах</button>
+      </div>
+      <div class="panel">
+        <div class="chat-panel" style="height:480px;">
+          <div class="chat-messages" id="aiMessages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="aiInput" placeholder="Жишээ: Энэ долоо хоногт яаж цагаа зохицуулах вэ?" onkeydown="if(event.key==='Enter') sendAssistant();">
+            <button class="btn primary small" id="aiSendBtn" onclick="sendAssistant()">Илгээх</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="footer-note">Зангилаа — өөрийн дотоод газрын зураг. Мэдээлэл энэ төхөөрөмж дээр хадгалагдана.</div>
+</div>
+
+<!-- Event modal -->
+<div class="overlay" id="eventOverlay">
+  <div class="modal">
+    <h3>Шинэ үйл явдал</h3>
+    <div class="form-row">
+      <label class="field">Гарчиг</label>
+      <input type="text" id="evtTitle" placeholder="Жишээ: Багш нартай уулзалт">
+    </div>
+    <div class="two-col form-row">
+      <div>
+        <label class="field">Огноо</label>
+        <input type="date" id="evtDate">
+      </div>
+      <div>
+        <label class="field">Цаг</label>
+        <input type="time" id="evtTime">
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="field">Ангилал</label>
+      <select id="evtTag">
+        <option value="school">Сургууль</option>
+        <option value="club">Клуб/Онцгой</option>
+        <option value="work">Ажил</option>
+        <option value="personal">Хувийн</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeEventModal()">Болих</button>
+      <button class="btn primary" onclick="saveEvent()">Хадгалах</button>
+    </div>
+  </div>
+</div>
+
+<!-- Block category picker modal -->
+<div class="overlay" id="blockOverlay">
+  <div class="modal">
+    <h3 id="blockModalTitle">Энэ цагийг юунд зарцуулах вэ?</h3>
+    <div id="blockCatPicker" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeBlockModal()">Хаах</button>
+      <button class="btn danger-ghost" onclick="clearBlock()">Цэвэрлэх</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== Data layer ===================== */
+const STORAGE_KEY = 'zangilaa_data_v1';
+const todayStr = () => fmtDate(new Date());
+function fmtDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {
+    tasks: [], habits: [], habitLogs: {}, events: [], journal: [], blocks: {}, teams: [], assistantChat: [],
+    mood: {}, assignments: [], lectureNotes: [], schedule: [],
+    businesses: [{id:'b-petal', name:'PETAL store', type:'business'}], activeBusinessId: 'b-petal',
+    orders: [], priorities: [], contentIdeas: [], researchNotes: [],
+    transactions: [], budgets: [], savingsGoals: [],
+    avatar: { xp: 0, lastActiveDate: null, lastDecayCheckDate: null, streakDays: 0, longestStreak: 0 }
+  };
+}
+function saveData(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
+}
+let data = loadData();
+data.teams = data.teams || [];
+data.assistantChat = data.assistantChat || [];
+data.mood = data.mood || {};
+data.assignments = data.assignments || [];
+data.lectureNotes = data.lectureNotes || [];
+data.schedule = data.schedule || [];
+data.businesses = data.businesses || [{id:'b-petal', name:'PETAL store', type:'business'}];
+data.businesses.forEach(b=>{ if(!b.type) b.type = 'business'; });
+data.activeBusinessId = data.activeBusinessId || (data.businesses[0] && data.businesses[0].id);
+data.orders = data.orders || [];
+data.priorities = data.priorities || [];
+data.contentIdeas = data.contentIdeas || [];
+data.researchNotes = data.researchNotes || [];
+data.transactions = data.transactions || [];
+data.budgets = data.budgets || [];
+data.savingsGoals = data.savingsGoals || [];
+data.avatar = data.avatar || { xp: 0, lastActiveDate: null, lastDecayCheckDate: null, streakDays: 0, longestStreak: 0 };
+data.events.forEach(e=>{ if(!e.tag) e.tag = 'school'; });
+let uidCounter = Date.now();
+function uid(){ return 'id'+(uidCounter++); }
+
+/* ===================== Routing ===================== */
+const VALID_VIEWS = ['map','tasks','calendar','timeblocks','team','assistant','school','work','personal','finance'];
+function go(view){
+  if(!VALID_VIEWS.includes(view)) view = 'map';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  location.hash = '#'+view;
+  renderAll();
+  if(view==='map') requestAnimationFrame(drawConnectors);
+}
+document.getElementById('tabs').addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-view]');
+  if(btn) go(btn.dataset.view);
+});
+window.addEventListener('hashchange', ()=>{
+  const v = location.hash.replace('#','');
+  go(VALID_VIEWS.includes(v) ? v : 'map');
+});
+window.addEventListener('resize', ()=>{
+  if(document.getElementById('view-map').classList.contains('active')) drawConnectors();
+});
+
+/* ===================== Today pill ===================== */
+function renderTodayPill(){
+  const d = new Date();
+  const days = ['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+  const months = ['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+  document.getElementById('todayPill').textContent = `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+/* ===================== MAP VIEW ===================== */
+/* ===================== COMPANION AVATAR WIDGET ===================== */
+const AVATAR_STATE_CONFIG = {
+  glow_up: {
+    vitalityTag: 'Цэх нуруу • Эрүүл өнгө & Гэрэлтэлт ✨',
+    postureTransform: 'translate(0px,0px) rotate(0deg)',
+    darkCirclesOpacity: '0',
+    animClass: 'anim-glow-up',
+    speech: '"Гэрэлтэж байна! Даалгавраа тууштай хийсээр улам өнгө орж байна шүү ✨💖"',
+    aura1:'#f472b6', aura2:'#c084fc', auraOpacity:'0.95',
+    outfit1:'#a855f7', outfit2:'#ec4899',
+    hair1:'#4c1d95', hair2:'#be185d', hairShineOpacity:'0.85',
+    skin:'#ffe8e0', neck:'#ffe4da', cheekOpacity:'0.72',
+    accessoryOpacity:'1', sickPropsOpacity:'0', sweatOpacity:'0', sparklesOpacity:'1',
+    eyesHtml: `
+      <circle cx="93" cy="94" r="6.2" fill="#1e1b4b" /><circle cx="95.2" cy="91.3" r="2.5" fill="#ffffff" /><circle cx="91" cy="96.2" r="1.3" fill="#fbcfe8" />
+      <circle cx="127" cy="94" r="6.2" fill="#1e1b4b" /><circle cx="129.2" cy="91.3" r="2.5" fill="#ffffff" /><circle cx="125" cy="96.2" r="1.3" fill="#fbcfe8" />`,
+    browL:'M83 82 Q93 76 102 82', browR:'M118 82 Q127 76 137 82',
+    mouthPath:'M96 112 Q110 127 124 112 Z', mouthFill:'#f43f5e', mouthStroke:'none'
+  },
+  growing: {
+    vitalityTag: 'Өөртөө итгэлтэй • Өнгө нэмэгдэж байна 🌱',
+    postureTransform: 'translate(0px,1px) rotate(0deg)',
+    darkCirclesOpacity: '0',
+    animClass: 'anim-growing',
+    speech: '"Сайхан байна шүү! Алхам алхмаар урагшилж, урам зориг нэмэгдэж байна 🌱✨"',
+    aura1:'#c084fc', aura2:'#f472b6', auraOpacity:'0.65',
+    outfit1:'#8b5cf6', outfit2:'#f472b6',
+    hair1:'#5b21b6', hair2:'#9d174d', hairShineOpacity:'0.6',
+    skin:'#ffe4db', neck:'#ffdfd4', cheekOpacity:'0.48',
+    accessoryOpacity:'0.65', sickPropsOpacity:'0', sweatOpacity:'0', sparklesOpacity:'0.7',
+    eyesHtml: `
+      <circle cx="93" cy="94" r="5.5" fill="#1e1b4b" /><circle cx="94.8" cy="91.8" r="2" fill="#ffffff" />
+      <circle cx="127" cy="94" r="5.5" fill="#1e1b4b" /><circle cx="128.8" cy="91.8" r="2" fill="#ffffff" />`,
+    browL:'M84 83 Q93 78 101 83', browR:'M119 83 Q127 78 136 83',
+    mouthPath:'M98 112 Q110 121 122 112 Z', mouthFill:'#fb7185', mouthStroke:'none'
+  },
+  neutral: {
+    vitalityTag: 'Хэвийн төлөв • Одоогийн эрч хүч дунд зэрэг',
+    postureTransform: 'translate(0px,3px) rotate(-0.6deg)',
+    darkCirclesOpacity: '0.25',
+    animClass: 'anim-neutral',
+    speech: '"Тайван байна. Өнөөдрийн нэг даалгавраа хийвэл улам гэрэлтэнэ шүү 🌸"',
+    aura1:'#ddd6fe', aura2:'#fbcfe8', auraOpacity:'0.4',
+    outfit1:'#94a3b8', outfit2:'#a78bfa',
+    hair1:'#475569', hair2:'#6d28d9', hairShineOpacity:'0.25',
+    skin:'#f5ddd5', neck:'#f0d4cb', cheekOpacity:'0.2',
+    accessoryOpacity:'0', sickPropsOpacity:'0', sweatOpacity:'0', sparklesOpacity:'0.25',
+    eyesHtml: `
+      <circle cx="93" cy="95" r="4.8" fill="#1e293b" /><circle cx="94.3" cy="93.2" r="1.6" fill="#ffffff" />
+      <circle cx="127" cy="95" r="4.8" fill="#1e293b" /><circle cx="128.3" cy="93.2" r="1.6" fill="#ffffff" />`,
+    browL:'M85 85 Q93 83 101 85', browR:'M119 85 Q127 83 135 85',
+    mouthPath:'M100 114 Q110 119 120 114', mouthFill:'none', mouthStroke:'#be185d'
+  },
+  tired: {
+    vitalityTag: 'Унжсан мөр • Хар хүрээ & Суларсан өнгө 😮‍💨',
+    postureTransform: 'translate(0px,7px) rotate(-1.8deg)',
+    darkCirclesOpacity: '0.85',
+    animClass: 'anim-tired',
+    speech: '"Хмм... жаахан ядарчихлаа 😮‍💨 Даалгавар хойшлогдоод эрч хүч суларч байна. Хамтдаа 1-ийг хийх үү?"',
+    aura1:'#cbd5e1', aura2:'#e2e8f0', auraOpacity:'0.35',
+    outfit1:'#94a3b8', outfit2:'#64748b',
+    hair1:'#475569', hair2:'#334155', hairShineOpacity:'0.05',
+    skin:'#e5cfc8', neck:'#dcc4bd', cheekOpacity:'0.06',
+    accessoryOpacity:'0', sickPropsOpacity:'0', sweatOpacity:'0.85', sparklesOpacity:'0',
+    eyesHtml: `
+      <path d="M85 96 Q93 101 101 96" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none" />
+      <path d="M119 96 Q127 101 135 96" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none" />`,
+    browL:'M84 86 Q93 89 101 85', browR:'M119 85 Q127 89 136 86',
+    mouthPath:'M99 116 Q105 112 110 116 Q115 120 121 116', mouthFill:'none', mouthStroke:'#475569'
+  },
+  sick: {
+    vitalityTag: 'Цонхийсон өнгө • Ядарч туйлдсан төлөв 🤒',
+    postureTransform: 'translate(0px,10px) rotate(-2.8deg)',
+    darkCirclesOpacity: '1',
+    animClass: 'anim-sick',
+    speech: '"Туслаач ээ... Хэтэрхий ядарч туйлдчихлаа 🤒 Намайг урамшуулаад жаахан ч гэсэн дэмжээч!"',
+    aura1:'#fecaca', aura2:'#cbd5e1', auraOpacity:'0.45',
+    outfit1:'#9ca3af', outfit2:'#6b7280',
+    hair1:'#4b5563', hair2:'#374151', hairShineOpacity:'0',
+    skin:'#d9dfe4', neck:'#cdd4da', cheekOpacity:'0',
+    accessoryOpacity:'0', sickPropsOpacity:'1', sweatOpacity:'1', sparklesOpacity:'0',
+    eyesHtml: `
+      <path d="M86 91 L98 99 M98 91 L86 99" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M121 91 L133 99 M133 91 L121 99" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />`,
+    browL:'M84 83 Q93 88 101 84', browR:'M119 84 Q127 88 136 83',
+    mouthPath:'M98 118 Q110 112 122 118', mouthFill:'none', mouthStroke:'#dc2626'
+  }
+};
+
+let avatarModel = { energy: 70, stateKey: 'glow_up', manualOverride: false };
+
+/* ---- Level journey: requires day-to-day consistency to climb, decays on neglect ---- */
+const AVATAR_LEVELS = [
+  { level:1, title:'Нахиа',          xp:0    },
+  { level:2, title:'Соёолол',        xp:120  },
+  { level:3, title:'Дэлбээ',         xp:300  },
+  { level:4, title:'Цэцэг',          xp:550  },
+  { level:5, title:'Бүрэн цэцэглэлт', xp:900 },
+  { level:6, title:'Гэрэлтэгч',      xp:1400 },
+  { level:7, title:'Од',             xp:2100 },
+  { level:8, title:'Галактик',       xp:3000 },
+  { level:9, title:'Супернова',      xp:4200 },
+];
+/* Cosmetic reward: as the level climbs, the outfit itself upgrades — free,
+   nothing to buy, purely earned by staying consistent day to day. */
+const LEVEL_OUTFITS = [
+  { outfit1:'#ffb6d9', outfit2:'#ff8fc7' }, // 1 Нахиа — simple everyday
+  { outfit1:'#ffd166', outfit2:'#ff9f6e' }, // 2 Соёолол — warm casual
+  { outfit1:'#8fe3c2', outfit2:'#4fd1a5' }, // 3 Дэлбээ — fresh mint set
+  { outfit1:'#9ad1ff', outfit2:'#5ba8f0' }, // 4 Цэцэг — sky chic
+  { outfit1:'#c79bff', outfit2:'#a06bff' }, // 5 Бүрэн цэцэглэлт — lilac glam
+  { outfit1:'#ffb3e0', outfit2:'#ff5fb0' }, // 6 Гэрэлтэгч — statement pink
+  { outfit1:'#ffe08a', outfit2:'#ffb347' }, // 7 Од — gold shimmer
+  { outfit1:'#d6b3ff', outfit2:'#8b5cf6' }, // 8 Галактик — galaxy violet
+  { outfit1:'#fff1a8', outfit2:'#ffd34d' }, // 9 Супернова — radiant gold
+];
+function levelInfo(xp){
+  let cur = AVATAR_LEVELS[0];
+  let next = AVATAR_LEVELS[1] || null;
+  for(let i=0;i<AVATAR_LEVELS.length;i++){
+    if(xp >= AVATAR_LEVELS[i].xp){ cur = AVATAR_LEVELS[i]; next = AVATAR_LEVELS[i+1] || null; }
+  }
+  const span = next ? (next.xp - cur.xp) : 1;
+  const into = next ? Math.max(0, xp - cur.xp) : span;
+  const pct = next ? Math.min(100, Math.round(into/span*100)) : 100;
+  return { ...cur, next, pct, into, span };
+}
+function daysBetween(dsA, dsB){
+  const a = new Date(dsA+'T00:00:00'), b = new Date(dsB+'T00:00:00');
+  return Math.round((b-a) / 86400000);
+}
+
+/* Award XP for a real, consistency-relevant action. Updates streak and applies
+   level-up celebration. Breaking a day resets the streak (handled here and in
+   runAvatarConsistencyCheck), so grinding once and vanishing doesn't hold a streak. */
+function awardAvatarXp(amount, reason){
+  const today = todayStr();
+  const prevLevel = levelInfo(data.avatar.xp).level;
+  if(data.avatar.lastActiveDate !== today){
+    const gap = data.avatar.lastActiveDate ? daysBetween(data.avatar.lastActiveDate, today) : null;
+    if(gap === 1) data.avatar.streakDays += 1;
+    else data.avatar.streakDays = 1;
+    data.avatar.longestStreak = Math.max(data.avatar.longestStreak||0, data.avatar.streakDays);
+    data.avatar.lastActiveDate = today;
+  }
+  data.avatar.xp = Math.max(0, data.avatar.xp + amount);
+  saveData();
+  const newLevel = levelInfo(data.avatar.xp).level;
+  if(newLevel > prevLevel){
+    avatarModel.justLeveledUp = levelInfo(data.avatar.xp);
+  }
+}
+
+/* Called on every render. Idempotent per day — if a FULL day was skipped with
+   zero activity, the streak breaks and a small xp penalty applies, so staying
+   consistent (not just occasionally grinding) is what keeps the level climbing. */
+function runAvatarConsistencyCheck(){
+  const today = todayStr();
+  if(data.avatar.lastDecayCheckDate === today) return;
+  data.avatar.lastDecayCheckDate = today;
+  if(data.avatar.lastActiveDate && data.avatar.lastActiveDate !== today){
+    const gap = daysBetween(data.avatar.lastActiveDate, today);
+    if(gap > 1){
+      data.avatar.xp = Math.max(0, data.avatar.xp - 25);
+      data.avatar.streakDays = 0;
+    }
+  }
+  saveData();
+}
+
+function deriveAvatarStateFromEnergy(val){
+  if(val >= 80) return 'glow_up';
+  if(val >= 60) return 'growing';
+  if(val >= 35) return 'neutral';
+  if(val >= 15) return 'tired';
+  return 'sick';
+}
+
+function computeAvatarEnergy(){
+  const todayTasks = data.tasks.filter(t=>t.date===todayStr());
+  const doneToday = todayTasks.filter(t=>t.done).length;
+  const totalToday = todayTasks.length;
+  const taskRatio = totalToday ? doneToday/totalToday : 0.5;
+
+  const overdue = data.tasks.filter(t=>!t.done && t.date && t.date < todayStr()).length;
+  const streak = data.avatar.streakDays || 0;
+
+  let energy = 35 + taskRatio*55 + Math.min(streak,10)*2 - Math.min(overdue,8)*5;
+  energy = Math.max(0, Math.min(100, Math.round(energy)));
+  avatarModel.energy = energy;
+  return energy;
+}
+
+function spawnAvatarParticles(kind){
+  const layer = document.getElementById('avatarParticleLayer');
+  if(!layer) return;
+  const bits = kind === 'levelup' ? ['🎉','⭐','✨','💖','🌟']
+             : kind === 'celebrate' ? ['✨','💖','🌟','🎉']
+             : ['✨'];
+  const count = kind === 'levelup' ? 18 : 8;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'avatar-particle';
+    p.textContent = bits[Math.floor(Math.random()*bits.length)];
+    p.style.left = (10 + Math.random()*130) + 'px';
+    p.style.top = (40 + Math.random()*90) + 'px';
+    p.style.animationDelay = (Math.random()*0.4)+'s';
+    if(kind==='levelup') p.style.fontSize = (16+Math.random()*10)+'px';
+    layer.appendChild(p);
+    setTimeout(()=>p.remove(), 1400);
+  }
+}
+
+function setAvatarState(key){
+  avatarModel.stateKey = key;
+  avatarModel.manualOverride = true;
+  renderAvatarWidget();
+}
+
+function renderAvatarWidget(){
+  if(!document.getElementById('avatarSvg')) return;
+  runAvatarConsistencyCheck();
+  if(!avatarModel.manualOverride){
+    computeAvatarEnergy();
+    avatarModel.stateKey = deriveAvatarStateFromEnergy(avatarModel.energy);
+  }
+  const cfg = AVATAR_STATE_CONFIG[avatarModel.stateKey] || AVATAR_STATE_CONFIG.neutral;
+  const lvl = levelInfo(data.avatar.xp);
+
+  document.getElementById('avatarVitalityTag').textContent = cfg.vitalityTag;
+  document.getElementById('avatarLevelPill').textContent = `LVL ${lvl.level} · ${lvl.title}`;
+  document.getElementById('avatarStreakPill').textContent = `🔥 ${data.avatar.streakDays||0} өдөр тууштай`;
+  document.getElementById('avatarSpeech').textContent = cfg.speech;
+  document.getElementById('avatarEnergyLabel').textContent = `${avatarModel.energy} / 100`;
+  document.getElementById('avatarEnergyFill').style.width = `${avatarModel.energy}%`;
+  const xpLabelEl = document.getElementById('avatarXpLabel');
+  const xpFillEl = document.getElementById('avatarXpFill');
+  if(xpLabelEl) xpLabelEl.textContent = lvl.next ? `${lvl.into} / ${lvl.span} XP → ${lvl.next.title}` : `Дээд түвшинд хүрсэн ✨ (${data.avatar.xp} XP)`;
+  if(xpFillEl) xpFillEl.style.width = `${lvl.pct}%`;
+
+  const motionBox = document.getElementById('avatarMotionBox');
+  motionBox.className = `avatar-motion-box ${cfg.animClass}`;
+  document.getElementById('svgPostureGroup').setAttribute('transform', cfg.postureTransform);
+  document.getElementById('svgDarkCircles').setAttribute('opacity', cfg.darkCirclesOpacity);
+
+  document.getElementById('auraStop1').setAttribute('stop-color', cfg.aura1);
+  document.getElementById('auraStop2').setAttribute('stop-color', cfg.aura2);
+  document.getElementById('svgAura').setAttribute('opacity', cfg.auraOpacity);
+  const outfitSkin = LEVEL_OUTFITS[lvl.level-1] || LEVEL_OUTFITS[0];
+  document.getElementById('outfitStop1').setAttribute('stop-color', outfitSkin.outfit1);
+  document.getElementById('outfitStop2').setAttribute('stop-color', outfitSkin.outfit2);
+  document.getElementById('hairStop1').setAttribute('stop-color', cfg.hair1);
+  document.getElementById('hairStop2').setAttribute('stop-color', cfg.hair2);
+  document.getElementById('svgHairShine').setAttribute('opacity', cfg.hairShineOpacity);
+  document.getElementById('svgHead').setAttribute('fill', cfg.skin);
+  document.getElementById('svgNeck').setAttribute('fill', cfg.neck);
+  document.getElementById('svgCheekL').setAttribute('opacity', cfg.cheekOpacity);
+  document.getElementById('svgCheekR').setAttribute('opacity', cfg.cheekOpacity);
+  document.getElementById('svgAccessory').setAttribute('opacity', cfg.accessoryOpacity);
+  document.getElementById('svgSickProps').setAttribute('opacity', cfg.sickPropsOpacity);
+  document.getElementById('svgSweat').setAttribute('opacity', cfg.sweatOpacity);
+  ['svgSparkle1','svgSparkle2','svgSparkle3'].forEach(id=>document.getElementById(id).setAttribute('opacity', cfg.sparklesOpacity));
+  document.getElementById('svgEyes').innerHTML = cfg.eyesHtml;
+  document.getElementById('svgBrowL').setAttribute('d', cfg.browL);
+  document.getElementById('svgBrowR').setAttribute('d', cfg.browR);
+  document.getElementById('svgMouth').setAttribute('d', cfg.mouthPath);
+  document.getElementById('svgMouth').setAttribute('fill', cfg.mouthFill);
+  document.getElementById('svgMouth').setAttribute('stroke', cfg.mouthStroke);
+
+  document.querySelectorAll('.avatar-state-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.stateBtn === avatarModel.stateKey);
+  });
+
+  if(avatarModel.justLeveledUp){
+    const info = avatarModel.justLeveledUp;
+    avatarModel.justLeveledUp = null;
+    spawnAvatarParticles('levelup');
+    const speechEl = document.getElementById('avatarSpeech');
+    const original = speechEl.textContent;
+    speechEl.textContent = `🎉 Шинэ түвшин: LVL ${info.level} · ${info.title}! Тууштай байсных чинь үр дүн ✨`;
+    setTimeout(()=>{ if(document.getElementById('avatarSpeech')) renderAvatarWidget(); }, 2600);
+  }
+}
+
+function celebrateAvatar(xpAmount, reason){
+  avatarModel.manualOverride = false;
+  awardAvatarXp(xpAmount || 10, reason);
+  spawnAvatarParticles('celebrate');
+  renderAvatarWidget();
+}
+
+const NODE_DEFS = [
+  {id:'school', title:'Сургууль', icon:'🎓', color:'var(--lilac)', bg:'var(--lilac-dim)'},
+  {id:'work', title:'Ажил', icon:'🏷', color:'var(--rose)', bg:'var(--rose-dim)'},
+  {id:'personal', title:'Хувийн амьдрал', icon:'◎', color:'var(--teal)', bg:'var(--teal-dim)'},
+  {id:'finance', title:'Санхүү', icon:'₮', color:'var(--good)', bg:'rgba(111,217,168,0.12)'},
+  {id:'tasks', title:'Төлөвлөгөө', icon:'✓', color:'var(--amber)', bg:'var(--amber-dim)'},
+  {id:'calendar', title:'Хуанли', icon:'▦', color:'var(--sky)', bg:'var(--sky-dim)'},
+  {id:'team', title:'Баг', icon:'⌘', color:'var(--sky)', bg:'var(--sky-dim)'},
+  {id:'assistant', title:'AI Туслах', icon:'✺', color:'var(--accent)', bg:'var(--accent-dim)'},
+];
+
+function nodeMeta(id){
+  if(id==='tasks'){
+    const openCount = data.tasks.filter(t=>!t.done).length;
+    return openCount ? `${openCount} хийгдээгүй` : 'Бүгд хийгдсэн 🎉';
+  }
+  if(id==='habits'){
+    return data.habits.length ? `${data.habits.length} дадал хянагдаж байна` : 'Дадал нэмээгүй байна';
+  }
+  if(id==='calendar'){
+    const upcoming = data.events.filter(e=>e.date>=todayStr()).length;
+    return upcoming ? `${upcoming} удахгүй болох` : 'Төлөвлөсөн зүйл алга';
+  }
+  if(id==='journal'){
+    return data.journal.length ? `${data.journal.length} тэмдэглэл` : 'Эхлээгүй байна';
+  }
+  if(id==='timeblocks'){
+    const t = data.blocks[todayStr()] || {};
+    const filled = Object.keys(t).length;
+    return filled ? `Өнөөдөр ${filled}/18 цаг бүртгэгдсэн` : 'Өнөөдрийг бүртгээгүй байна';
+  }
+  if(id==='team'){
+    return data.teams.length ? `${data.teams.length} баг/төсөл` : 'Баг үүсгээгүй байна';
+  }
+  if(id==='assistant'){
+    return data.assistantChat.length ? 'Ярилцсан түүхтэй' : 'Асуудлаа ярилцъя';
+  }
+  if(id==='school'){
+    const openA = data.assignments.filter(a=>!a.done).length;
+    return openA ? `${openA} даалгавар үлдсэн` : 'Даалгавар бүгд дууссан';
+  }
+  if(id==='work'){
+    const openOrders = data.orders.filter(o=>o.pipelineStatus!=='done' && o.pipelineStatus!=='cancelled').length;
+    return openOrders ? `${openOrders} захиалга явцтай` : 'Идэвхтэй захиалга алга';
+  }
+  if(id==='personal'){
+    return data.habits.length || data.journal.length ? 'Дадал, тэмдэглэл идэвхтэй' : 'Дадал, сэтгэл санаагаа бүртгэ';
+  }
+  if(id==='finance'){
+    const net = data.transactions.reduce((s,t)=> s + (t.type==='income'?t.amount:-t.amount), 0);
+    return `Цэвэр: ${net>=0?'+':''}${net.toLocaleString()}₮`;
+  }
+  return '';
+}
+
+function renderMap(){
+  const grid = document.getElementById('mapGrid');
+  grid.innerHTML = '';
+  const isMobile = window.innerWidth <= 760;
+
+  const center = document.createElement('div');
+  center.className = 'node center';
+  center.innerHTML = `
+    <div class="node-icon" style="background:var(--accent-dim); color:var(--accent-soft);">☉</div>
+    <div class="node-title">Өнөөдөр</div>
+    <div class="node-meta">${nodeMeta('tasks')}</div>
+  `;
+  center.onclick = ()=>go('tasks');
+  if(!isMobile){ center.style.left='50%'; center.style.top='50%'; }
+  grid.appendChild(center);
+
+  const radius = 230;
+  const n = NODE_DEFS.length;
+  NODE_DEFS.forEach((def, i)=>{
+    const angle = (-90 + i*(360/n)) * Math.PI/180;
+    const el = document.createElement('div');
+    el.className = 'node';
+    el.id = 'node-'+def.id;
+    el.innerHTML = `
+      <div class="node-icon" style="background:${def.bg}; color:${def.color};">${def.icon}</div>
+      <div class="node-title">${def.title}</div>
+      <div class="node-meta">${nodeMeta(def.id)}</div>
+    `;
+    el.onclick = ()=>go(def.id);
+    if(!isMobile){
+      el.style.left = (50 + (radius/560*100) * Math.cos(angle)) + '%';
+      el.style.top = (50 + (radius/560*100) * Math.sin(angle)) + '%';
+    }
+    grid.appendChild(el);
+  });
+  attachNodeTilt(grid);
+}
+
+function drawConnectors(){
+  const svg = document.getElementById('connectors');
+  const wrap = document.querySelector('.map-wrap');
+  if(window.innerWidth <= 760){ svg.innerHTML = svg.querySelector('defs').outerHTML; return; }
+  const wrapRect = wrap.getBoundingClientRect();
+  const center = document.querySelector('.node.center');
+  if(!center) return;
+  const c = center.getBoundingClientRect();
+  const cx = c.left + c.width/2 - wrapRect.left;
+  const cy = c.top + c.height/2 - wrapRect.top;
+  let paths = '';
+  NODE_DEFS.forEach(def=>{
+    const el = document.getElementById('node-'+def.id);
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    const nx = r.left + r.width/2 - wrapRect.left;
+    const ny = r.top + r.height/2 - wrapRect.top;
+    const mx = (cx+nx)/2, my = (cy+ny)/2 - 18;
+    paths += `<path d="M ${cx} ${cy} Q ${mx} ${my} ${nx} ${ny}" />`;
+  });
+  svg.innerHTML = svg.querySelector('defs').outerHTML + paths;
+}
+
+/* ===================== TASKS (Төлөвлөгөө) ===================== */
+function addTask(){
+  const input = document.getElementById('taskInput');
+  const title = input.value.trim();
+  if(!title) return;
+  const priority = document.getElementById('taskPriority').value;
+  const date = document.getElementById('taskDate').value || todayStr();
+  const note = document.getElementById('taskNote').value.trim();
+  data.tasks.unshift({id:uid(), title, priority, date, done:false, note});
+  input.value=''; document.getElementById('taskDate').value=''; document.getElementById('taskNote').value='';
+  saveData(); renderAll();
+}
+function toggleTask(id){
+  const t = data.tasks.find(t=>t.id===id);
+  if(!t) return;
+  const willBeDone = !t.done;
+  if(willBeDone){
+    const el = document.querySelector(`.check[onclick*="${id}"]`);
+    if(el){
+      el.classList.add('pop');
+      burstConfetti(el);
+      t.done = true;
+      setTimeout(()=>{ saveData(); renderAll(); celebrateAvatar(); }, 150);
+      return;
+    }
+  }
+  t.done = willBeDone;
+  saveData(); renderAll();
+}
+
+/* ---------- Fun micro-interactions ---------- */
+function burstConfetti(anchorEl){
+  const rect = anchorEl.getBoundingClientRect();
+  const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+  let layer = document.querySelector('.confetti-layer');
+  if(!layer){ layer = document.createElement('div'); layer.className='confetti-layer'; document.body.appendChild(layer); }
+  const colors = ['#ff2e86','#ffab2e','#19c3a3','#b476ff','#2bb4ff','#ff5177'];
+  for(let i=0;i<14;i++){
+    const bit = document.createElement('div');
+    bit.className = 'confetti-bit';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 40 + Math.random()*50;
+    bit.style.left = cx+'px'; bit.style.top = cy+'px';
+    bit.style.background = colors[i % colors.length];
+    bit.style.setProperty('--confetti-end', `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist - 20}px)`);
+    bit.style.setProperty('--confetti-spin', (Math.random()*360-180)+'deg');
+    layer.appendChild(bit);
+    setTimeout(()=>bit.remove(), 800);
+  }
+}
+
+function attachNodeTilt(container){
+  if(window.innerWidth <= 760) return;
+  container.querySelectorAll('.node').forEach(node=>{
+    node.addEventListener('mousemove', e=>{
+      const r = node.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - 0.5;
+      const py = (e.clientY - r.top)/r.height - 0.5;
+      const isCenter = node.classList.contains('center');
+      node.style.transform = `translate(-50%, -50%) ${isCenter?'':'translateY(-3px) '}rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg)`;
+    });
+    node.addEventListener('mouseleave', ()=>{
+      node.style.transform = '';
+    });
+  });
+}
+function deleteTask(id){
+  data.tasks = data.tasks.filter(t=>t.id!==id);
+  saveData(); renderAll();
+}
+function priorityLabel(p){ return {high:'Өндөр', med:'Дунд', low:'Бага'}[p] || 'Дунд'; }
+function taskRowHtml(t){
+  return `
+    <div class="task-row ${t.done?'done':''}">
+      <div class="check ${t.done?'done':''}" onclick="toggleTask('${t.id}')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#11151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="task-body">
+        <div class="task-title">${escapeHtml(t.title)}</div>
+        <div class="task-meta">
+          <span class="chip ${t.priority}">${priorityLabel(t.priority)}</span>
+          <span class="chip date">${t.date}</span>
+        </div>
+        ${t.note ? `<div style="font-size:0.78rem; color:var(--text-dim); margin-top:6px;">${escapeHtml(t.note)}</div>` : ''}
+      </div>
+      <button class="btn ghost small" onclick="deleteTask('${t.id}')">✕</button>
+    </div>`;
+}
+const TASK_RANGES = [
+  {id:'today', label:'Өнөөдөр'},
+  {id:'tomorrow', label:'Маргааш'},
+  {id:'week', label:'7 хоног'},
+  {id:'month', label:'Сар'},
+  {id:'year', label:'Жил'},
+  {id:'all', label:'Бүгд'},
+];
+let activeTaskRange = 'today';
+function setTaskRange(id){ activeTaskRange = id; renderTasks(); }
+function dateInRange(dateStr, range){
+  const d = new Date(dateStr+'T00:00:00');
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diffDays = Math.round((d-now)/86400000);
+  if(range==='today') return diffDays===0;
+  if(range==='tomorrow') return diffDays===1;
+  if(range==='week') return diffDays>=0 && diffDays<7;
+  if(range==='month') return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+  if(range==='year') return d.getFullYear()===now.getFullYear();
+  return true;
+}
+function renderTasks(){
+  const tabsEl = document.getElementById('taskRangeTabs');
+  tabsEl.innerHTML = TASK_RANGES.map(r=>`
+    <div class="legend-item ${activeTaskRange===r.id?'active':''}" style="color:${activeTaskRange===r.id?'var(--accent-soft)':''};" onclick="setTaskRange('${r.id}')">${r.label}</div>
+  `).join('');
+
+  const filtered = data.tasks.filter(t=>dateInRange(t.date, activeTaskRange));
+  const active = filtered.filter(t=>!t.done).sort((a,b)=> a.date.localeCompare(b.date));
+  const done = filtered.filter(t=>t.done).sort((a,b)=> b.date.localeCompare(a.date));
+
+  document.getElementById('taskListActive').innerHTML = active.length
+    ? active.map(taskRowHtml).join('')
+    : `<div class="empty-state">Энэ хугацаанд зорилт алга.</div>`;
+  document.getElementById('taskListDone').innerHTML = done.length
+    ? done.map(taskRowHtml).join('')
+    : `<div class="empty-state">Хийгдсэн зүйл алга байна.</div>`;
+}
+
+/* ===================== HABITS ===================== */
+function addHabit(){
+  const input = document.getElementById('habitInput');
+  const name = input.value.trim();
+  if(!name) return;
+  data.habits.unshift({id:uid(), name});
+  input.value='';
+  saveData(); renderAll();
+}
+function deleteHabit(id){
+  data.habits = data.habits.filter(h=>h.id!==id);
+  delete data.habitLogs[id];
+  saveData(); renderAll();
+}
+function toggleHabitDay(habitId, dateStr){
+  if(!data.habitLogs[habitId]) data.habitLogs[habitId] = {};
+  const willBeDone = !data.habitLogs[habitId][dateStr];
+  data.habitLogs[habitId][dateStr] = willBeDone;
+  if(willBeDone && dateStr === todayStr()){
+    saveData(); renderAll();
+    celebrateAvatar(14, 'habit');
+    return;
+  }
+  saveData(); renderAll();
+}
+function last7Days(){
+  const arr = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date();
+    d.setDate(d.getDate()-i);
+    arr.push(d);
+  }
+  return arr;
+}
+function habitStreak(habitId){
+  const log = data.habitLogs[habitId] || {};
+  let streak = 0;
+  let d = new Date();
+  while(log[fmtDate(d)]){
+    streak++;
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+function renderHabits(){
+  const list = document.getElementById('habitList');
+  if(!data.habits.length){
+    list.innerHTML = `<div class="empty-state">Дадал нэмээгүй байна. Дээрээс эхлүүлээрэй.</div>`;
+    return;
+  }
+  const days = last7Days();
+  const dLabels = ['Ня','Да','Мя','Лх','Пү','Ба','Бя'];
+  list.innerHTML = data.habits.map(h=>{
+    const streak = habitStreak(h.id);
+    const dots = days.map(d=>{
+      const ds = fmtDate(d);
+      const on = !!(data.habitLogs[h.id] && data.habitLogs[h.id][ds]);
+      const isToday = ds===todayStr();
+      return `<div class="day-dot ${on?'on':''} ${isToday?'today':''}" onclick="toggleHabitDay('${h.id}','${ds}')">
+        <div>${on?'✓':''}</div><div class="dlabel">${dLabels[d.getDay()]}</div>
+      </div>`;
+    }).join('');
+    return `
+      <div class="habit-row">
+        <div class="habit-info">
+          <div class="habit-name">${escapeHtml(h.name)}</div>
+          <div class="habit-streak">${streak>0 ? '🔥 '+streak+' өдөр дараалан' : 'Өнөөдрөөс эхэл'}</div>
+        </div>
+        <div class="habit-days">${dots}</div>
+        <button class="btn ghost small" onclick="deleteHabit('${h.id}')">✕</button>
+      </div>`;
+  }).join('');
+}
+
+/* ===================== CALENDAR ===================== */
+let calCursor = new Date();
+calCursor.setDate(1);
+function calShift(n){
+  calCursor.setMonth(calCursor.getMonth()+n);
+  renderCalendar();
+}
+const MN_MONTHS = ['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+const MN_DOW = ['Ня','Да','Мя','Лх','Пү','Ба','Бя'];
+function renderCalendar(){
+  document.getElementById('calMonthLabel').textContent = `${MN_MONTHS[calCursor.getMonth()]} ${calCursor.getFullYear()}`;
+  const dowEl = document.getElementById('calDow');
+  dowEl.innerHTML = MN_DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+
+  const year = calCursor.getFullYear(), month = calCursor.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const startOffset = firstDay.getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+
+  let html = '';
+  for(let i=0;i<startOffset;i++) html += `<div class="cal-cell pad"></div>`;
+  for(let day=1; day<=daysInMonth; day++){
+    const ds = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const isToday = ds===todayStr();
+    const evts = data.events.filter(e=>e.date===ds);
+    html += `<div class="cal-cell ${isToday?'today':''}" onclick="openEventModal('${ds}')">
+      <div class="cal-daynum">${day}</div>
+      ${evts.slice(0,2).map(e=>`<div class="cal-evt" style="background:transparent; border-left:3px solid ${EVT_TAG_COLOR[e.tag]||'var(--lilac)'}; color:${EVT_TAG_COLOR[e.tag]||'var(--lilac)'};">${escapeHtml(e.title)}</div>`).join('')}
+      ${evts.length>2 ? `<div class="cal-evt">+${evts.length-2}</div>` : ''}
+    </div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+
+  const upcoming = data.events.filter(e=>e.date>=todayStr()).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time)).slice(0,8);
+  document.getElementById('upcomingList').innerHTML = upcoming.length
+    ? upcoming.map(e=>{
+        const d = new Date(e.date+'T00:00:00');
+        return `<div class="evt-row">
+          <div class="evt-date-badge"><b>${d.getDate()}</b>${MN_MONTHS[d.getMonth()].replace('-р сар','сар')}</div>
+          <div style="flex:1;">
+            <div style="font-weight:600; font-size:0.88rem;">${escapeHtml(e.title)}</div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">${e.time || 'Цаг тохируулаагүй'}</div>
+          </div>
+          <span class="chip" style="background:transparent; border:1px solid ${EVT_TAG_COLOR[e.tag]||'var(--lilac)'}; color:${EVT_TAG_COLOR[e.tag]||'var(--lilac)'};">${EVT_TAG_LABEL[e.tag]||'Бусад'}</span>
+          <button class="btn ghost small" onclick="deleteEvent('${e.id}')">✕</button>
+        </div>`;
+      }).join('')
+    : `<div class="empty-state">Удахгүй болох төлөвлөгөө алга.</div>`;
+}
+let pendingEventDate = null;
+function openEventModal(dateStr, defaultTag){
+  pendingEventDate = dateStr || todayStr();
+  document.getElementById('evtDate').value = pendingEventDate;
+  document.getElementById('evtTitle').value = '';
+  document.getElementById('evtTime').value = '';
+  document.getElementById('evtTag').value = defaultTag || 'school';
+  document.getElementById('eventOverlay').classList.add('show');
+}
+function closeEventModal(){ document.getElementById('eventOverlay').classList.remove('show'); }
+function saveEvent(){
+  const title = document.getElementById('evtTitle').value.trim();
+  if(!title) return;
+  const date = document.getElementById('evtDate').value || todayStr();
+  const time = document.getElementById('evtTime').value;
+  const tag = document.getElementById('evtTag').value;
+  data.events.push({id:uid(), title, date, time, tag});
+  closeEventModal();
+  saveData(); renderAll();
+}
+const EVT_TAG_LABEL = {school:'Сургууль', club:'Клуб', work:'Ажил', personal:'Хувийн'};
+const EVT_TAG_COLOR = {school:'var(--lilac)', club:'var(--sky)', work:'var(--rose)', personal:'var(--teal)'};
+function deleteEvent(id){
+  data.events = data.events.filter(e=>e.id!==id);
+  saveData(); renderAll();
+}
+
+/* ===================== JOURNAL (notebook) ===================== */
+let journalPage = 'write';
+let currentJournalIndex = 0;
+
+function showNotebookPage(page){
+  journalPage = page;
+  const writeEl = document.getElementById('notebookPageWrite');
+  const archiveEl = document.getElementById('notebookPageArchive');
+  const tabWrite = document.getElementById('notebookTabWrite');
+  const tabArchive = document.getElementById('notebookTabArchive');
+  const showEl = page === 'write' ? writeEl : archiveEl;
+  const hideEl = page === 'write' ? archiveEl : writeEl;
+  if(!showEl || !hideEl) return;
+  hideEl.style.display = 'none';
+  showEl.style.display = '';
+  showEl.classList.remove('flipping');
+  void showEl.offsetWidth;
+  showEl.classList.add('flipping');
+  tabWrite.classList.toggle('active', page==='write');
+  tabArchive.classList.toggle('active', page==='archive');
+  if(page === 'archive') renderJournal();
+}
+
+function navigateJournal(delta){
+  const max = data.journal.length - 1;
+  if(max < 0) return;
+  currentJournalIndex = Math.min(max, Math.max(0, currentJournalIndex + delta));
+  const pageEl = document.getElementById('notebookPageArchive');
+  pageEl.classList.remove('flipping');
+  void pageEl.offsetWidth;
+  pageEl.classList.add('flipping');
+  renderJournal();
+}
+
+function addJournal(){
+  const grateful = document.getElementById('journalGrateful').value.trim();
+  const done = document.getElementById('journalDone').value.trim();
+  const input = document.getElementById('journalInput');
+  const text = input.value.trim();
+  const fileInput = document.getElementById('journalImages');
+  const files = Array.from(fileInput.files || []);
+  if(!grateful && !done && !text && !files.length) return;
+
+  const finish = (images)=>{
+    data.journal.unshift({id:uid(), date: todayStr(), grateful, done, text, images, ts: Date.now()});
+    document.getElementById('journalGrateful').value='';
+    document.getElementById('journalDone').value='';
+    input.value='';
+    fileInput.value='';
+    currentJournalIndex = 0;
+    saveData(); renderAll();
+    burstConfetti(document.getElementById('notebookTabWrite'));
+    showNotebookPage('archive');
+    celebrateAvatar(12, 'journal');
+  };
+  if(!files.length){ finish([]); return; }
+  let loaded = 0; const images = new Array(files.length);
+  files.forEach((file, i)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{ images[i] = reader.result; loaded++; if(loaded===files.length) finish(images); };
+    reader.readAsDataURL(file);
+  });
+}
+function deleteJournal(id){
+  data.journal = data.journal.filter(j=>j.id!==id);
+  if(currentJournalIndex > data.journal.length - 1) currentJournalIndex = Math.max(0, data.journal.length - 1);
+  saveData(); renderAll();
+}
+function renderJournal(){
+  const list = document.getElementById('journalList');
+  const pagerLabel = document.getElementById('journalPagerLabel');
+  const total = data.journal.length;
+  if(!total){
+    if(list) list.innerHTML = `<div class="empty-state">Дэвтэр хоосон байна — "Шинэ хуудас" дээр эхний тэмдэглэлээ бич.</div>`;
+    if(pagerLabel) pagerLabel.textContent = '0 / 0';
+    return;
+  }
+  if(currentJournalIndex > total - 1) currentJournalIndex = total - 1;
+  const j = data.journal[currentJournalIndex];
+  if(pagerLabel) pagerLabel.textContent = `${currentJournalIndex+1} / ${total}`;
+  if(list) list.innerHTML = `
+    <div class="journal-entry">
+      <div class="journal-date">${j.date}</div>
+      ${j.grateful ? `<div class="journal-text">🙏 ${escapeHtml(j.grateful)}</div>` : ''}
+      ${j.done ? `<div class="journal-text">✓ ${escapeHtml(j.done)}</div>` : ''}
+      ${j.text ? `<div class="journal-text">${escapeHtml(j.text)}</div>` : ''}
+      ${j.images && j.images.length ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">${j.images.map(src=>`<img src="${src}" style="width:84px; height:84px; object-fit:cover; border-radius:10px; border:1px solid var(--line);">`).join('')}</div>` : ''}
+      <div style="margin-top:6px;"><button class="btn ghost small" onclick="deleteJournal('${j.id}')">Энэ хуудсыг устгах</button></div>
+    </div>`;
+}
+
+/* ===================== MOOD ===================== */
+const MOODS = [
+  {v:1, e:'😔', label:'Муу'},
+  {v:2, e:'😕', label:'Дундзай'},
+  {v:3, e:'🙂', label:'Хэвийн'},
+  {v:4, e:'😄', label:'Сайн'},
+  {v:5, e:'🤩', label:'Маш сайн'},
+];
+function setMood(v){
+  data.mood[todayStr()] = v;
+  saveData(); renderPersonalHub();
+}
+function renderPersonalHub(){
+  const box = document.getElementById('moodPicker');
+  if(!box) return;
+  const current = data.mood[todayStr()];
+  box.innerHTML = MOODS.map(m=>`
+    <div onclick="setMood(${m.v})" style="cursor:pointer; text-align:center; flex:1; padding:10px 4px; border-radius:10px; border:1px solid ${current===m.v?'var(--accent)':'var(--line)'}; background:${current===m.v?'var(--accent-dim)':'var(--bg-soft)'};">
+      <div style="font-size:1.5rem;">${m.e}</div>
+      <div style="font-size:0.65rem; color:var(--text-dim); margin-top:4px;">${m.label}</div>
+    </div>`).join('');
+}
+
+/* ===================== TIME BLOCKS ===================== */
+const CATEGORIES = [
+  {id:'study', label:'Сургууль', color:'var(--lilac)'},
+  {id:'work', label:'Дэлгүүр/Ажил', color:'var(--accent)'},
+  {id:'growth', label:'Хувийн хөгжил', color:'var(--teal)'},
+  {id:'rest', label:'Амралт', color:'var(--amber)'},
+  {id:'wasted', label:'Зорилгогүй цаг', color:'var(--text-faint)'},
+];
+let tbCursor = new Date();
+function tbShiftDay(n){ tbCursor.setDate(tbCursor.getDate()+n); renderTimeblocks(); }
+function tbToday(){ tbCursor = new Date(); renderTimeblocks(); }
+let activeCatFilter = null;
+let pendingBlockKey = null;
+function renderCatLegend(){
+  const el = document.getElementById('catLegend');
+  el.innerHTML = CATEGORIES.map(c=>`
+    <div class="legend-item" style="color:${c.color};" onclick="selectDefaultCat('${c.id}')">
+      <span class="legend-dot" style="background:${c.color};"></span>${c.label}
+    </div>`).join('');
+}
+let selectedCatForPaint = CATEGORIES[0].id;
+function selectDefaultCat(id){
+  selectedCatForPaint = id;
+  document.querySelectorAll('#catLegend .legend-item').forEach((el,i)=>{
+    el.classList.toggle('active', CATEGORIES[i].id===id);
+  });
+}
+function renderTimeblocks(){
+  const ds = fmtDate(tbCursor);
+  const d = tbCursor;
+  const days=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+  document.getElementById('tbDateLabel').textContent = `${days[d.getDay()]}, ${MN_MONTHS[d.getMonth()]} ${d.getDate()}`;
+  if(!document.getElementById('catLegend').childElementCount) renderCatLegend();
+  document.querySelectorAll('#catLegend .legend-item').forEach((el,i)=>{
+    el.classList.toggle('active', CATEGORIES[i].id===selectedCatForPaint);
+  });
+
+  const dayData = data.blocks[ds] || {};
+  let html = '';
+  for(let h=6; h<24; h++){
+    const key = String(h);
+    const cat = dayData[key];
+    const catDef = CATEGORIES.find(c=>c.id===cat);
+    html += `<div class="block-hour">${String(h).padStart(2,'0')}:00</div>
+      <div class="block-cell" style="background:${catDef?catDef.color:'var(--bg-soft)'}; opacity:${catDef?0.85:1};"
+           onclick="paintBlock('${ds}','${key}')"
+           oncontextmenu="openBlockModal(event,'${ds}','${key}'); return false;"></div>`;
+  }
+  document.getElementById('blocksGrid').innerHTML = html;
+
+  renderSummary(ds, dayData);
+}
+function paintBlock(ds, hourKey){
+  if(!data.blocks[ds]) data.blocks[ds] = {};
+  if(data.blocks[ds][hourKey] === selectedCatForPaint){
+    delete data.blocks[ds][hourKey];
+  } else {
+    data.blocks[ds][hourKey] = selectedCatForPaint;
+  }
+  saveData(); renderTimeblocks(); renderMap();
+}
+function openBlockModal(evt, ds, hourKey){
+  pendingBlockKey = {ds, hourKey};
+  const picker = document.getElementById('blockCatPicker');
+  picker.innerHTML = CATEGORIES.map(c=>`
+    <button class="btn small" style="border-color:${c.color}; color:${c.color};" onclick="assignBlock('${c.id}')">${c.label}</button>
+  `).join('');
+  document.getElementById('blockModalTitle').textContent = `${hourKey}:00 цагийг юунд зарцуулах вэ?`;
+  document.getElementById('blockOverlay').classList.add('show');
+}
+function assignBlock(catId){
+  if(!pendingBlockKey) return;
+  const {ds, hourKey} = pendingBlockKey;
+  if(!data.blocks[ds]) data.blocks[ds] = {};
+  data.blocks[ds][hourKey] = catId;
+  saveData(); closeBlockModal(); renderTimeblocks(); renderMap();
+}
+function clearBlock(){
+  if(!pendingBlockKey) return;
+  const {ds, hourKey} = pendingBlockKey;
+  if(data.blocks[ds]) delete data.blocks[ds][hourKey];
+  saveData(); closeBlockModal(); renderTimeblocks(); renderMap();
+}
+function closeBlockModal(){ document.getElementById('blockOverlay').classList.remove('show'); pendingBlockKey = null; }
+
+function renderSummary(ds, dayData){
+  const counts = {};
+  CATEGORIES.forEach(c=>counts[c.id]=0);
+  Object.values(dayData).forEach(cat=>{ if(counts[cat]!==undefined) counts[cat]++; });
+  const total = Object.values(counts).reduce((a,b)=>a+b,0);
+  const bar = document.getElementById('summaryBar');
+  const legend = document.getElementById('summaryLegend');
+  if(total===0){
+    bar.innerHTML = '';
+    legend.innerHTML = '';
+    document.getElementById('insightBox').textContent = 'Өнөөдрийн цагаа дээрх хүснэгтээс сонгон будаарай — ингэснээр чөлөөт цаг чинь хаашаа зарцуулагдаж байгааг харж болно.';
+    return;
+  }
+  bar.innerHTML = CATEGORIES.map(c=>{
+    const pct = (counts[c.id]/total*100);
+    return pct>0 ? `<div style="width:${pct}%; background:${c.color};" title="${c.label}: ${counts[c.id]}ц"></div>` : '';
+  }).join('');
+  legend.innerHTML = CATEGORIES.map(c=>
+    counts[c.id]>0 ? `<span><span class="sw" style="background:${c.color};"></span>${c.label} — ${counts[c.id]} цаг</span>` : ''
+  ).join('');
+
+  const wasted = counts['wasted'] || 0;
+  const growth = counts['growth'] || 0;
+  const rest = counts['rest'] || 0;
+  let insight;
+  if(wasted >= 4){
+    insight = `Өнөөдөр ${wasted} цаг зорилгогүй өнгөрсөн байна. Маргааш эдгээр цагийн нэгийг урьдчилж төлөвлөж, тодорхой зорилттой холбоорой — жижиг алхам ч хамаагүй.`;
+  } else if(growth >= 2){
+    insight = `Сайн байна! Өнөөдөр ${growth} цагаа хувийн хөгжилд зарцуулжээ. Энэ хэмнэлээ маргааш нь ч хадгалахыг хичээ.`;
+  } else if(total < 8){
+    insight = `Өдрийн зөвхөн ${total} цагийг бүртгэсэн байна. Үлдсэн цагаа ч дүүргэвэл, цаг хаашаа гоожиж байгаа нь илүү тод харагдана.`;
+  } else {
+    insight = `Өнөөдрийн цагийн хуваарилалт тэнцвэртэй байна. Долоо хоногийн турш ингэж бүртгэвэл, өөрийн жинхэнэ хэв маягаа олж харна.`;
+  }
+  document.getElementById('insightBox').textContent = insight;
+}
+
+/* ===================== TEAM / COLLAB (prototype) ===================== */
+let openTeamId = null;
+function genInviteCode(){
+  return Math.random().toString(36).slice(2,6) + '-' + Math.random().toString(36).slice(2,6);
+}
+function createTeam(){
+  const input = document.getElementById('teamNameInput');
+  const name = input.value.trim();
+  if(!name) return;
+  const team = {
+    id: uid(),
+    name,
+    inviteCode: genInviteCode(),
+    members: ['Чи (эзэмшигч)'],
+    sharedTasks: [],
+    messages: []
+  };
+  data.teams.unshift(team);
+  input.value = '';
+  saveData();
+  renderAll();
+  openTeam(team.id);
+}
+function deleteTeam(){
+  if(!openTeamId) return;
+  data.teams = data.teams.filter(t=>t.id!==openTeamId);
+  openTeamId = null;
+  saveData();
+  renderTeam();
+}
+function openTeam(id){
+  openTeamId = id;
+  renderTeam();
+}
+function closeTeamDetail(){
+  openTeamId = null;
+  renderTeam();
+}
+function getOpenTeam(){
+  return data.teams.find(t=>t.id===openTeamId);
+}
+function copyInviteLink(){
+  const team = getOpenTeam();
+  if(!team) return;
+  const link = location.origin + location.pathname + '#team-' + team.inviteCode;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).catch(()=>{});
+  }
+}
+function addMember(){
+  const team = getOpenTeam();
+  const input = document.getElementById('memberNameInput');
+  const name = input.value.trim();
+  if(!team || !name) return;
+  team.members.push(name);
+  input.value = '';
+  saveData();
+  renderTeam();
+}
+function removeMember(idx){
+  const team = getOpenTeam();
+  if(!team) return;
+  team.members.splice(idx,1);
+  saveData();
+  renderTeam();
+}
+function addSharedTask(){
+  const team = getOpenTeam();
+  const input = document.getElementById('sharedTaskInput');
+  const title = input.value.trim();
+  if(!team || !title) return;
+  team.sharedTasks.unshift({id:uid(), title, done:false});
+  input.value = '';
+  saveData();
+  renderTeam();
+}
+function toggleSharedTask(id){
+  const team = getOpenTeam();
+  if(!team) return;
+  const t = team.sharedTasks.find(t=>t.id===id);
+  if(t){ t.done = !t.done; saveData(); renderTeam(); }
+}
+function deleteSharedTask(id){
+  const team = getOpenTeam();
+  if(!team) return;
+  team.sharedTasks = team.sharedTasks.filter(t=>t.id!==id);
+  saveData(); renderTeam();
+}
+function sendChat(){
+  const team = getOpenTeam();
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!team || !text) return;
+  team.messages.push({id:uid(), author:'Чи', text, ts:Date.now()});
+  input.value = '';
+  saveData();
+  renderTeam();
+}
+function renderTeam(){
+  const listWrap = document.getElementById('teamListWrap');
+  const detailWrap = document.getElementById('teamDetailWrap');
+  const team = getOpenTeam();
+
+  if(!team){
+    listWrap.style.display = '';
+    detailWrap.style.display = 'none';
+    const list = document.getElementById('teamList');
+    list.innerHTML = data.teams.length ? data.teams.map(t=>`
+      <div class="team-card" onclick="openTeam('${t.id}')">
+        <div class="team-avatar">${escapeHtml(t.name.slice(0,1).toUpperCase())}</div>
+        <div class="team-card-info">
+          <div class="team-card-name">${escapeHtml(t.name)}</div>
+          <div class="team-card-meta">${t.members.length} гишүүн · ${t.messages.length} зурвас</div>
+        </div>
+        <div class="btn ghost small">Нээх ›</div>
+      </div>`).join('') : `<div class="empty-state">Багийн төсөл үүсгээгүй байна. Дээрээс эхлүүлээрэй.</div>`;
+    return;
+  }
+
+  listWrap.style.display = 'none';
+  detailWrap.style.display = '';
+  document.getElementById('teamDetailName').textContent = team.name;
+  document.getElementById('inviteLink').textContent = location.origin + location.pathname + '#team-' + team.inviteCode;
+
+  document.getElementById('memberChips').innerHTML = team.members.map((m,i)=>`
+    <span class="member-chip">
+      <span class="member-dot">${escapeHtml(m.slice(0,1).toUpperCase())}</span>
+      ${escapeHtml(m)}
+      ${i>0 ? `<span style="cursor:pointer; color:var(--text-faint);" onclick="removeMember(${i})">✕</span>` : ''}
+    </span>`).join('');
+
+  const stList = document.getElementById('sharedTaskList');
+  stList.innerHTML = team.sharedTasks.length ? team.sharedTasks.map(t=>`
+    <div class="shared-task-row ${t.done?'done':''}">
+      <div class="check ${t.done?'done':''}" onclick="toggleSharedTask('${t.id}')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#11151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="stt" style="flex:1;">${escapeHtml(t.title)}</span>
+      <button class="btn ghost small" onclick="deleteSharedTask('${t.id}')">✕</button>
+    </div>`).join('') : `<div class="empty-state">Хамтын зорилт алга.</div>`;
+
+  const chatBox = document.getElementById('chatMessages');
+  chatBox.innerHTML = team.messages.length ? team.messages.map(m=>`
+    <div class="chat-msg ${m.author==='Чи' ? 'mine':''}">
+      <div class="bubble">${escapeHtml(m.text)}<span class="msg-meta">${m.author} · ${new Date(m.ts).toLocaleTimeString('mn-MN',{hour:'2-digit',minute:'2-digit'})}</span></div>
+    </div>`).join('') : `<div class="empty-state">Зурвас алга — эхний мессежээ бичээрэй.</div>`;
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+/* ===================== AI ASSISTANT ===================== */
+let samplerPromise = null;
+function getSampler(){
+  if(!samplerPromise) samplerPromise = claude.use('sample');
+  return samplerPromise;
+}
+function assistantContext(){
+  const openTasks = data.tasks.filter(t=>!t.done).length;
+  const habitNames = data.habits.map(h=>h.name).join(', ') || 'алга';
+  const t = data.blocks[todayStr()] || {};
+  const wasted = Object.values(t).filter(c=>c==='wasted').length;
+  return `Чи бол "Зангилаа" гэдэг хувийн төлөвлөгч апп доторх найрсаг, тодорхой зөвлөгөө өгдөг туслах. Хэрэглэгч Монгол хэлээр бичдэг, чи ч Монгол хэлээр, богино бөгөөд практик зөвлөгөө өгч хариул. Хэт урт бичих хэрэггүй.
+Хэрэглэгчийн одоогийн байдал: хийгдээгүй зорилт ${openTasks}, хянаж буй дадлууд: ${habitNames}, өнөөдөр зорилгогүй өнгөрсөн цаг: ${wasted}. Энэ мэдээллийг зөвхөн холбоотой үед ашиглаж зөвлөгөөндөө тусга, хэрэглэгч асуугаагүй бол дурдах албагүй.`;
+}
+function renderAssistantMessages(){
+  const box = document.getElementById('aiMessages');
+  if(!box) return;
+  box.innerHTML = data.assistantChat.length ? data.assistantChat.map(m=>`
+    <div class="chat-msg ${m.role==='user' ? 'mine':''}">
+      <div class="bubble">${escapeHtml(m.text)}</div>
+    </div>`).join('') : `<div class="empty-state">Юу бодож байгаагаа бичээд эхлүүлээрэй — төлөвлөлт, цаг зарцуулалт, зорилгын талаар юу ч асууж болно.</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+async function sendAssistant(){
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  data.assistantChat.push({role:'user', text});
+  renderAssistantMessages();
+  saveData();
+
+  const btn = document.getElementById('aiSendBtn');
+  btn.disabled = true;
+
+  const placeholderIdx = data.assistantChat.length;
+  data.assistantChat.push({role:'assistant', text:'Бодож байна…'});
+  renderAssistantMessages();
+
+  try{
+    const sample = await getSampler();
+    if(!sample){
+      data.assistantChat[placeholderIdx] = {role:'assistant', text:'AI туслах энэ орчинд одоогоор идэвхгүй байна — өөр орчноос (claude.ai дээрх артефакт хэлбэрээр) нээж үзээрэй.'};
+      renderAssistantMessages();
+      btn.disabled = false;
+      return;
+    }
+    const history = data.assistantChat.slice(0, -1).map((m,i)=>({
+      role: m.role,
+      content: i===0 ? (assistantContext() + '\n\nХэрэглэгч: ' + m.text) : m.text
+    }));
+    const result = await sample(history, {
+      modelTier: 'default',
+      cache: false,
+      onText: ({text})=>{
+        data.assistantChat[placeholderIdx] = {role:'assistant', text};
+        renderAssistantMessages();
+      }
+    });
+    data.assistantChat[placeholderIdx] = {role:'assistant', text: result.text};
+    saveData();
+    renderAssistantMessages();
+  }catch(err){
+    let msg = 'Уучлаарай, одоогоор хариулж чадсангүй.';
+    if(err && err.code === 'rate_limited') msg = 'Хэт олон хүсэлт илгээгдлээ — түр хүлээгээд дахин бичээрэй.';
+    if(err && err.code === 'not_granted') msg = 'AI туслахыг ашиглахын тулд зөвшөөрөл хэрэгтэй байна.';
+    data.assistantChat[placeholderIdx] = {role:'assistant', text: msg};
+    renderAssistantMessages();
+  }
+  btn.disabled = false;
+}
+
+/* ===================== SCHOOL ===================== */
+function addAssignment(){
+  const subject = document.getElementById('asgSubject').value.trim();
+  const title = document.getElementById('asgTitle').value.trim();
+  const deadline = document.getElementById('asgDeadline').value;
+  if(!title || !deadline) return;
+  data.assignments.push({id:uid(), subject, title, deadline, done:false});
+  document.getElementById('asgSubject').value='';
+  document.getElementById('asgTitle').value='';
+  document.getElementById('asgDeadline').value='';
+  saveData(); renderAll();
+}
+function toggleAssignment(id){
+  const a = data.assignments.find(a=>a.id===id);
+  if(a){ a.done = !a.done; saveData(); renderAll(); }
+}
+function deleteAssignment(id){
+  data.assignments = data.assignments.filter(a=>a.id!==id);
+  saveData(); renderAll();
+}
+function renderAssignments(){
+  const el = document.getElementById('assignmentList');
+  if(!el) return;
+  const sorted = data.assignments.slice().sort((a,b)=> (a.done-b.done) || a.deadline.localeCompare(b.deadline));
+  if(!sorted.length){ el.innerHTML = `<div class="empty-state">Даалгавар алга.</div>`; return; }
+  const now = new Date(); now.setHours(0,0,0,0);
+  el.innerHTML = sorted.map(a=>{
+    const d = new Date(a.deadline+'T00:00:00');
+    const diffDays = Math.round((d-now)/86400000);
+    const urgent = !a.done && diffDays<=2;
+    return `
+    <div class="task-row ${a.done?'done':''}">
+      <div class="check ${a.done?'done':''}" onclick="toggleAssignment('${a.id}')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#11151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="task-body">
+        <div class="task-title">${escapeHtml(a.title)}</div>
+        <div class="task-meta">
+          ${a.subject ? `<span class="chip date">${escapeHtml(a.subject)}</span>` : ''}
+          <span class="chip ${urgent?'high':'low'}">${a.deadline}${urgent?' · ЯАРАЛТАЙ':''}</span>
+        </div>
+      </div>
+      <button class="btn ghost small" onclick="deleteAssignment('${a.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
+function addScheduleItem(){
+  const day = document.getElementById('schDay').value;
+  const subject = document.getElementById('schSubject').value.trim();
+  const time = document.getElementById('schTime').value;
+  if(!subject) return;
+  data.schedule.push({id:uid(), day, subject, time});
+  document.getElementById('schSubject').value=''; document.getElementById('schTime').value='';
+  saveData(); renderAll();
+}
+function deleteScheduleItem(id){
+  data.schedule = data.schedule.filter(s=>s.id!==id);
+  saveData(); renderAll();
+}
+const DAY_ORDER = ['Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба','Ням'];
+function renderSchedule(){
+  const el = document.getElementById('scheduleList');
+  if(!el) return;
+  if(!data.schedule.length){ el.innerHTML = `<div class="empty-state">Хуваарь хоосон байна.</div>`; return; }
+  const sorted = data.schedule.slice().sort((a,b)=> DAY_ORDER.indexOf(a.day)-DAY_ORDER.indexOf(b.day) || (a.time||'').localeCompare(b.time||''));
+  el.innerHTML = sorted.map(s=>`
+    <div class="evt-row">
+      <div class="evt-date-badge"><b>${s.day.slice(0,2)}</b>${s.time||'--:--'}</div>
+      <div style="flex:1; font-weight:600; font-size:0.88rem;">${escapeHtml(s.subject)}</div>
+      <button class="btn ghost small" onclick="deleteScheduleItem('${s.id}')">✕</button>
+    </div>`).join('');
+}
+function addLectureNote(){
+  const subject = document.getElementById('noteSubject').value.trim();
+  const text = document.getElementById('noteText').value.trim();
+  const fileInput = document.getElementById('noteImage');
+  const file = fileInput.files[0];
+  if(!subject && !text && !file) return;
+  const save = (imgData)=>{
+    data.lectureNotes.unshift({id:uid(), subject, text, image:imgData||null, ts:Date.now()});
+    document.getElementById('noteSubject').value='';
+    document.getElementById('noteText').value='';
+    fileInput.value='';
+    saveData(); renderAll();
+  };
+  if(file){
+    const reader = new FileReader();
+    reader.onload = ()=> save(reader.result);
+    reader.readAsDataURL(file);
+  } else save(null);
+}
+function deleteLectureNote(id){
+  data.lectureNotes = data.lectureNotes.filter(n=>n.id!==id);
+  saveData(); renderAll();
+}
+function renderLectureNotes(){
+  const el = document.getElementById('lectureNoteList');
+  if(!el) return;
+  if(!data.lectureNotes.length){ el.innerHTML = `<div class="empty-state">Тэмдэглэл алга.</div>`; return; }
+  el.innerHTML = data.lectureNotes.map(n=>`
+    <div class="journal-entry">
+      <div class="journal-date">${escapeHtml(n.subject||'Ерөнхий')} · ${new Date(n.ts).toLocaleDateString('mn-MN')}</div>
+      ${n.text ? `<div class="journal-text">${escapeHtml(n.text)}</div>` : ''}
+      ${n.image ? `<img src="${n.image}" style="max-width:100%; border-radius:10px; margin-top:8px;">` : ''}
+      <div style="margin-top:6px;"><button class="btn ghost small" onclick="deleteLectureNote('${n.id}')">Устгах</button></div>
+    </div>`).join('');
+}
+function renderSchoolEvents(){
+  const el = document.getElementById('schoolEventList');
+  if(!el) return;
+  const evts = data.events.filter(e=>e.tag==='school'||e.tag==='club').filter(e=>e.date>=todayStr()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  el.innerHTML = evts.length ? evts.map(e=>`
+    <div class="evt-row">
+      <div class="evt-date-badge"><b>${new Date(e.date+'T00:00:00').getDate()}</b>${MN_MONTHS[new Date(e.date+'T00:00:00').getMonth()].replace('-р сар','сар')}</div>
+      <div style="flex:1;"><div style="font-weight:600; font-size:0.88rem;">${escapeHtml(e.title)}</div></div>
+      <span class="chip" style="background:transparent; border:1px solid ${EVT_TAG_COLOR[e.tag]}; color:${EVT_TAG_COLOR[e.tag]};">${EVT_TAG_LABEL[e.tag]}</span>
+    </div>`).join('') : `<div class="empty-state">Удахгүй болох клуб/онцгой арга хэмжээ алга.</div>`;
+}
+function renderSchool(){
+  renderAssignments();
+  renderSchedule();
+  renderLectureNotes();
+  renderSchoolEvents();
+}
+
+/* ===================== WORK ===================== */
+function addBusiness(){
+  const input = document.getElementById('newBusinessInput');
+  const name = input.value.trim();
+  const type = document.getElementById('newBusinessType').value;
+  if(!name) return;
+  const b = {id:uid(), name, type};
+  data.businesses.push(b);
+  data.activeBusinessId = b.id;
+  input.value='';
+  saveData(); renderAll();
+}
+function setActiveBusiness(id){
+  data.activeBusinessId = id;
+  saveData(); renderAll();
+}
+function getActiveBusiness(){
+  return data.businesses.find(b=>b.id===data.activeBusinessId);
+}
+function renderBusinessChips(){
+  const el = document.getElementById('businessChips');
+  if(!el) return;
+  el.innerHTML = data.businesses.map(b=>`
+    <span class="member-chip" style="cursor:pointer; border-color:${data.activeBusinessId===b.id?'var(--accent)':'var(--line)'};" onclick="setActiveBusiness('${b.id}')">
+      <span class="member-dot" style="background:${data.activeBusinessId===b.id?'var(--accent-dim)':'var(--sky-dim)'}; color:${data.activeBusinessId===b.id?'var(--accent-soft)':'var(--sky)'};">${escapeHtml(b.name.slice(0,1).toUpperCase())}</span>
+      ${escapeHtml(b.name)} ${b.type==='project' ? '<span style="opacity:0.6; font-size:0.7em;">· төсөл</span>' : ''}
+    </span>`).join('');
+  const isBiz = (getActiveBusiness()||{}).type !== 'project';
+  const ordersPanel = document.getElementById('panelOrders');
+  const contentPanel = document.getElementById('panelContent');
+  if(ordersPanel) ordersPanel.style.display = isBiz ? '' : 'none';
+  if(contentPanel) contentPanel.style.display = isBiz ? '' : 'none';
+}
+function addPriority(){
+  const input = document.getElementById('priorityInput');
+  const text = input.value.trim();
+  if(!text) return;
+  data.priorities.unshift({id:uid(), businessId:data.activeBusinessId, text, done:false});
+  input.value='';
+  saveData(); renderAll();
+}
+function togglePriority(id){
+  const p = data.priorities.find(p=>p.id===id);
+  if(p){ p.done=!p.done; saveData(); renderAll(); }
+}
+function deletePriority(id){
+  data.priorities = data.priorities.filter(p=>p.id!==id);
+  saveData(); renderAll();
+}
+function renderPriorities(){
+  const el = document.getElementById('priorityList');
+  if(!el) return;
+  const list = data.priorities.filter(p=>p.businessId===data.activeBusinessId);
+  el.innerHTML = list.length ? list.map(p=>`
+    <div class="shared-task-row ${p.done?'done':''}">
+      <div class="check ${p.done?'done':''}" onclick="togglePriority('${p.id}')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#11151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="stt" style="flex:1;">${escapeHtml(p.text)}</span>
+      <button class="btn ghost small" onclick="deletePriority('${p.id}')">✕</button>
+    </div>`).join('') : `<div class="empty-state">Тэргүүлэх ажил алга.</div>`;
+}
+const ORDER_STATUS_LABEL = {new:'🆕 Шинэ', prep:'🧵 Бэлтгэгдэж байна', ready:'📦 Бэлэн', delivering:'🚚 Хүргэгдэж байна', done:'✅ Дууссан', cancelled:'❌ Цуцлагдсан'};
+const ORDER_PAY_LABEL = {unpaid:'Төлөгдөөгүй', deposit:'Урьдчилгаа төлсөн', paid:'Бүтэн төлсөн'};
+function addOrder(){
+  const customer = document.getElementById('ordCustomer').value.trim();
+  const items = document.getElementById('ordItems').value.trim();
+  const amount = parseFloat(document.getElementById('ordAmount').value) || 0;
+  const paymentStatus = document.getElementById('ordPayment').value;
+  const pipelineStatus = document.getElementById('ordStatus').value;
+  const deliveryDate = document.getElementById('ordDeliveryDate').value;
+  if(!customer && !items) return;
+  data.orders.unshift({id:uid(), businessId:data.activeBusinessId, customer, items, amount, paymentStatus, pipelineStatus, deliveryDate, createdAt:Date.now()});
+  ['ordCustomer','ordItems','ordAmount','ordDeliveryDate'].forEach(id=>document.getElementById(id).value='');
+  saveData(); renderAll();
+}
+function setOrderStatus(id, status){
+  const o = data.orders.find(o=>o.id===id);
+  if(o){ o.pipelineStatus = status; saveData(); renderAll(); }
+}
+function deleteOrder(id){
+  data.orders = data.orders.filter(o=>o.id!==id);
+  saveData(); renderAll();
+}
+function renderOrders(){
+  const el = document.getElementById('orderList');
+  if(!el) return;
+  const list = data.orders.filter(o=>o.businessId===data.activeBusinessId);
+  if(!list.length){ el.innerHTML = `<div class="empty-state">Захиалга алга.</div>`; return; }
+  el.innerHTML = list.map(o=>{
+    const stuck = o.pipelineStatus==='ready' && o.deliveryDate && o.deliveryDate < todayStr();
+    return `
+    <div class="shared-task-row" style="align-items:flex-start; flex-wrap:wrap; ${stuck?'background:rgba(255,122,122,0.08); border-radius:8px;':''}">
+      <div style="flex:1; min-width:160px;">
+        <div style="font-weight:600; font-size:0.88rem;">${escapeHtml(o.customer||'Нэргүй')}</div>
+        <div style="font-size:0.76rem; color:var(--text-dim);">${escapeHtml(o.items||'')} · ${o.amount.toLocaleString()}₮</div>
+        <div style="font-size:0.7rem; color:var(--text-faint); margin-top:2px;">${ORDER_PAY_LABEL[o.paymentStatus]}${o.deliveryDate ? ' · Хүргэлт: '+o.deliveryDate : ''}${stuck?' · ⚠ Хоцорсон':''}</div>
+      </div>
+      <select onchange="setOrderStatus('${o.id}', this.value)" style="width:auto;">
+        ${Object.entries(ORDER_STATUS_LABEL).map(([k,v])=>`<option value="${k}" ${o.pipelineStatus===k?'selected':''}>${v}</option>`).join('')}
+      </select>
+      <button class="btn ghost small" onclick="deleteOrder('${o.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
+function addContentIdea(){
+  const date = document.getElementById('contentDate').value;
+  const idea = document.getElementById('contentIdea').value.trim();
+  if(!idea) return;
+  data.contentIdeas.unshift({id:uid(), businessId:data.activeBusinessId, date, idea});
+  document.getElementById('contentDate').value=''; document.getElementById('contentIdea').value='';
+  saveData(); renderAll();
+}
+function deleteContentIdea(id){
+  data.contentIdeas = data.contentIdeas.filter(c=>c.id!==id);
+  saveData(); renderAll();
+}
+function renderContentList(){
+  const el = document.getElementById('contentList');
+  if(!el) return;
+  const list = data.contentIdeas.filter(c=>c.businessId===data.activeBusinessId).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  el.innerHTML = list.length ? list.map(c=>`
+    <div class="evt-row">
+      <div class="evt-date-badge"><b>${c.date ? new Date(c.date+'T00:00:00').getDate() : '--'}</b>${c.date ? MN_MONTHS[new Date(c.date+'T00:00:00').getMonth()].replace('-р сар','сар') : ''}</div>
+      <div style="flex:1; font-size:0.88rem;">${escapeHtml(c.idea)}</div>
+      <button class="btn ghost small" onclick="deleteContentIdea('${c.id}')">✕</button>
+    </div>`).join('') : `<div class="empty-state">Контентийн санаа алга.</div>`;
+}
+function addResearchNote(){
+  const input = document.getElementById('researchInput');
+  const text = input.value.trim();
+  if(!text) return;
+  data.researchNotes.unshift({id:uid(), businessId:data.activeBusinessId, text, ts:Date.now()});
+  input.value='';
+  saveData(); renderAll();
+}
+function deleteResearchNote(id){
+  data.researchNotes = data.researchNotes.filter(r=>r.id!==id);
+  saveData(); renderAll();
+}
+function renderResearchList(){
+  const el = document.getElementById('researchList');
+  if(!el) return;
+  const list = data.researchNotes.filter(r=>r.businessId===data.activeBusinessId);
+  el.innerHTML = list.length ? list.map(r=>`
+    <div class="journal-entry">
+      <div class="journal-date">${new Date(r.ts).toLocaleDateString('mn-MN')}</div>
+      <div class="journal-text">${escapeHtml(r.text)}</div>
+      <div style="margin-top:6px;"><button class="btn ghost small" onclick="deleteResearchNote('${r.id}')">Устгах</button></div>
+    </div>`).join('') : `<div class="empty-state">Судалгааны тэмдэглэл алга.</div>`;
+}
+function renderWork(){
+  renderBusinessChips();
+  renderPriorities();
+  renderOrders();
+  renderContentList();
+  renderResearchList();
+}
+
+/* ===================== FINANCE ===================== */
+const TX_CAT_COLORS = ['var(--rose)','var(--sky)','var(--teal)','var(--amber)','var(--lilac)','var(--good)'];
+function addTransaction(){
+  const type = document.getElementById('txType').value;
+  const amount = parseFloat(document.getElementById('txAmount').value);
+  const category = document.getElementById('txCategory').value.trim() || 'Бусад';
+  if(!amount) return;
+  data.transactions.unshift({id:uid(), type, amount, category, date: todayStr()});
+  document.getElementById('txAmount').value=''; document.getElementById('txCategory').value='';
+  saveData(); renderAll();
+}
+function deleteTransaction(id){
+  data.transactions = data.transactions.filter(t=>t.id!==id);
+  saveData(); renderAll();
+}
+function renderTransactions(){
+  const el = document.getElementById('transactionList');
+  if(!el) return;
+  el.innerHTML = data.transactions.length ? data.transactions.slice(0,30).map(t=>`
+    <div class="evt-row">
+      <div style="flex:1;">
+        <div style="font-weight:600; font-size:0.88rem;">${escapeHtml(t.category)}</div>
+        <div style="font-size:0.72rem; color:var(--text-dim);">${t.date}</div>
+      </div>
+      <div style="font-weight:700; color:${t.type==='income'?'var(--good)':'var(--danger)'};">${t.type==='income'?'+':'-'}${t.amount.toLocaleString()}₮</div>
+      <button class="btn ghost small" onclick="deleteTransaction('${t.id}')">✕</button>
+    </div>`).join('') : `<div class="empty-state">Гүйлгээ алга.</div>`;
+}
+function renderFinanceSummary(){
+  const tilesEl = document.getElementById('financeSummaryTiles');
+  if(!tilesEl) return;
+  const now = new Date();
+  const monthTx = data.transactions.filter(t=>{
+    const d = new Date(t.date+'T00:00:00');
+    return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+  });
+  const income = monthTx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const expense = monthTx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const net = income - expense;
+  tilesEl.innerHTML = `
+    <div class="panel" style="padding:14px; margin:0;"><div class="field" style="margin-bottom:4px;">Орлого</div><div style="font-weight:700; color:var(--good); font-size:1.1rem;">${income.toLocaleString()}₮</div></div>
+    <div class="panel" style="padding:14px; margin:0;"><div class="field" style="margin-bottom:4px;">Зарлага</div><div style="font-weight:700; color:var(--danger); font-size:1.1rem;">${expense.toLocaleString()}₮</div></div>
+    <div class="panel" style="padding:14px; margin:0;"><div class="field" style="margin-bottom:4px;">Цэвэр</div><div style="font-weight:700; color:${net>=0?'var(--good)':'var(--danger)'}; font-size:1.1rem;">${net>=0?'+':''}${net.toLocaleString()}₮</div></div>
+  `;
+  const byCat = {};
+  monthTx.filter(t=>t.type==='expense').forEach(t=>{ byCat[t.category] = (byCat[t.category]||0) + t.amount; });
+  const cats = Object.entries(byCat);
+  const total = cats.reduce((s,[,v])=>s+v,0);
+  const barEl = document.getElementById('financeCatBar');
+  const legEl = document.getElementById('financeCatLegend');
+  if(!total){
+    barEl.innerHTML=''; legEl.innerHTML = `<span style="color:var(--text-faint);">Энэ сард зарлага бүртгээгүй байна.</span>`;
+  } else {
+    barEl.innerHTML = cats.map(([cat,v],i)=>`<div style="width:${v/total*100}%; background:${TX_CAT_COLORS[i%TX_CAT_COLORS.length]};" title="${cat}"></div>`).join('');
+    legEl.innerHTML = cats.map(([cat,v],i)=>`<span><span class="sw" style="background:${TX_CAT_COLORS[i%TX_CAT_COLORS.length]};"></span>${escapeHtml(cat)} — ${v.toLocaleString()}₮</span>`).join('');
+  }
+}
+function addBudget(){
+  const category = document.getElementById('budgetCategory').value.trim();
+  const limit = parseFloat(document.getElementById('budgetLimit').value);
+  if(!category || !limit) return;
+  data.budgets.push({id:uid(), category, limit});
+  document.getElementById('budgetCategory').value=''; document.getElementById('budgetLimit').value='';
+  saveData(); renderAll();
+}
+function deleteBudget(id){
+  data.budgets = data.budgets.filter(b=>b.id!==id);
+  saveData(); renderAll();
+}
+function renderBudgets(){
+  const el = document.getElementById('budgetList');
+  if(!el) return;
+  const now = new Date();
+  if(!data.budgets.length){ el.innerHTML = `<div class="empty-state">Төсөв тохируулаагүй байна.</div>`; return; }
+  el.innerHTML = data.budgets.map(b=>{
+    const spent = data.transactions.filter(t=>{
+      const d = new Date(t.date+'T00:00:00');
+      return t.type==='expense' && t.category===b.category && d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+    }).reduce((s,t)=>s+t.amount,0);
+    const pct = Math.min(100, (spent/b.limit*100));
+    const over = spent > b.limit;
+    return `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:4px;">
+        <span>${escapeHtml(b.category)}</span>
+        <span style="color:${over?'var(--danger)':'var(--text-dim)'};">${spent.toLocaleString()} / ${b.limit.toLocaleString()}₮ ${over?'⚠':''}</span>
+      </div>
+      <div style="height:8px; background:var(--bg-soft); border-radius:6px; overflow:hidden;">
+        <div style="height:100%; width:${pct}%; background:${over?'var(--danger)':'var(--good)'};"></div>
+      </div>
+      <button class="btn ghost small" onclick="deleteBudget('${b.id}')" style="margin-top:4px;">✕ Устгах</button>
+    </div>`;
+  }).join('');
+}
+function addSavingsGoal(){
+  const name = document.getElementById('goalName').value.trim();
+  const target = parseFloat(document.getElementById('goalTarget').value);
+  if(!name || !target) return;
+  data.savingsGoals.push({id:uid(), name, target, saved:0});
+  document.getElementById('goalName').value=''; document.getElementById('goalTarget').value='';
+  saveData(); renderAll();
+}
+function addToGoal(id, amount){
+  const g = data.savingsGoals.find(g=>g.id===id);
+  if(g){ g.saved = Math.max(0, g.saved + amount); saveData(); renderAll(); }
+}
+function deleteGoal(id){
+  data.savingsGoals = data.savingsGoals.filter(g=>g.id!==id);
+  saveData(); renderAll();
+}
+function renderGoals(){
+  const el = document.getElementById('goalList');
+  if(!el) return;
+  if(!data.savingsGoals.length){ el.innerHTML = `<div class="empty-state">Хуримтлалын зорилго алга.</div>`; return; }
+  el.innerHTML = data.savingsGoals.map(g=>{
+    const pct = Math.min(100, (g.saved/g.target*100));
+    return `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:4px;">
+        <span>${escapeHtml(g.name)}</span>
+        <span style="color:var(--text-dim);">${g.saved.toLocaleString()} / ${g.target.toLocaleString()}₮</span>
+      </div>
+      <div style="height:8px; background:var(--bg-soft); border-radius:6px; overflow:hidden;">
+        <div style="height:100%; width:${pct}%; background:var(--accent);"></div>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:6px;">
+        <button class="btn ghost small" onclick="addToGoal('${g.id}', 10000)">+10,000₮</button>
+        <button class="btn ghost small" onclick="addToGoal('${g.id}', 50000)">+50,000₮</button>
+        <button class="btn ghost small" onclick="deleteGoal('${g.id}')">✕ Устгах</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderFinance(){
+  renderFinanceSummary();
+  renderTransactions();
+  renderBudgets();
+  renderGoals();
+}
+
+function runWeeklyAnalysis(){
+  const doneCount = data.tasks.filter(t=>t.done).length;
+  const undoneCount = data.tasks.filter(t=>!t.done).length;
+  const habitSummary = data.habits.map(h=>`${h.name}: ${habitStreak(h.id)} өдөр`).join(', ') || 'алга';
+  const last7 = last7Days();
+  let totalWasted = 0, totalGrowth = 0, totalLogged = 0;
+  last7.forEach(d=>{
+    const b = data.blocks[fmtDate(d)] || {};
+    Object.values(b).forEach(c=>{ totalLogged++; if(c==='wasted') totalWasted++; if(c==='growth') totalGrowth++; });
+  });
+  const assignmentsLeft = data.assignments.filter(a=>!a.done).length;
+  const moodVals = last7.map(d=>data.mood[fmtDate(d)]).filter(Boolean);
+  const avgMood = moodVals.length ? (moodVals.reduce((a,b)=>a+b,0)/moodVals.length).toFixed(1) : 'алга';
+  const prompt = `Сүүлийн 7 хоногийн миний байдлыг дүгнэж, дараагийн 7 хоногийн бодитой, тодорхой төлөвлөгөө өгнө үү (Монгол хэлээр, богино, тоймоор):
+- Хийгдсэн зорилт: ${doneCount}, хийгдээгүй: ${undoneCount}
+- Дадлын явц: ${habitSummary}
+- 7 хоногт бүртгэгдсэн цагийн блок: ${totalLogged}, үүнээс зорилгогүй: ${totalWasted}, хувийн хөгжилд зарцуулсан: ${totalGrowth}
+- Дуусаагүй даалгавар: ${assignmentsLeft}
+- Дундаж сэтгэл санаа (5-аас): ${avgMood}
+Эхлээд 2-3 өгүүлбэрээр ерөнхий дүгнэлт өг, дараа нь дараагийн долоо хоногт анхаарах 3 зүйлийг жагсаалтаар өг.`;
+  data.assistantChat.push({role:'user', text:'📊 Долоо хоногийн дүн шинжилгээ хийгээд, дараагийн төлөвлөгөө өгнө үү.'});
+  go('assistant');
+  renderAssistantMessages();
+  const placeholderIdx = data.assistantChat.length;
+  data.assistantChat.push({role:'assistant', text:'Бодож байна…'});
+  renderAssistantMessages();
+  (async ()=>{
+    try{
+      const sample = await getSampler();
+      if(!sample){
+        data.assistantChat[placeholderIdx] = {role:'assistant', text:'AI туслах энэ орчинд одоогоор идэвхгүй байна.'};
+        renderAssistantMessages();
+        return;
+      }
+      const result = await sample(prompt, {
+        modelTier:'default', cache:false,
+        onText: ({text})=>{ data.assistantChat[placeholderIdx] = {role:'assistant', text}; renderAssistantMessages(); }
+      });
+      data.assistantChat[placeholderIdx] = {role:'assistant', text: result.text};
+      saveData(); renderAssistantMessages();
+    }catch(err){
+      data.assistantChat[placeholderIdx] = {role:'assistant', text:'Уучлаарай, дүн шинжилгээ хийж чадсангүй.'};
+      renderAssistantMessages();
+    }
+  })();
+}
+
+/* ===================== Utils ===================== */
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ===================== Init ===================== */
+function renderAll(){
+  renderTodayPill();
+  renderMap();
+  renderTasks();
+  renderHabits();
+  renderCalendar();
+  renderJournal();
+  renderTimeblocks();
+  renderTeam();
+  renderAssistantMessages();
+  renderSchool();
+  renderWork();
+  renderPersonalHub();
+  renderFinance();
+  renderAvatarWidget();
+}
+renderAll();
+const startView = location.hash.replace('#','');
+go(VALID_VIEWS.includes(startView) ? startView : 'map');
+</script>
+</body>
+</html>
