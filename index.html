@@ -1227,6 +1227,63 @@
     color: var(--text-faint);
     margin: 0;
   }
+
+  /* ================= Mobile polish ================= */
+  @media (max-width: 680px) {
+    .topbar {
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      gap: 8px;
+    }
+    .brand-name { font-size: 1rem; }
+    .brand-name small { font-size: 0.62rem; }
+    .today-pill { display: none; }
+    .account-chip { order: 2; margin-left: auto; max-width: 120px; font-size: 0.68rem; padding: 5px 10px; }
+    nav.tabs {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button { padding: 7px 12px; font-size: 0.78rem; }
+
+    main { padding: 18px 14px 70px; }
+    h1.page-title { font-size: 1.35rem; }
+    .page-sub { font-size: 0.82rem; margin-bottom: 18px; }
+
+    .panel { padding: 15px; border-radius: var(--radius-sm); }
+    .panel-head h2 { font-size: 1rem; }
+
+    .two-col { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+
+    .habit-row { flex-wrap: wrap; gap: 8px; }
+    .habit-days { gap: 4px; }
+    .day-dot { width: 24px; height: 24px; font-size: 0.56rem; }
+
+    .cal-grid { gap: 4px; }
+    .cal-cell { padding: 4px; border-radius: 8px; }
+    .cal-daynum { font-size: 0.68rem; }
+    .cal-evt { font-size: 0.56rem; }
+
+    .chat-panel { height: 320px; }
+
+    .avatar-states { grid-template-columns: repeat(3, 1fr); }
+    .avatar-state-btn { font-size: 0.68rem; padding: 7px 4px; }
+
+    .notebook-wrap { margin: 4px 0 16px; }
+    .notebook-spiral { width: 18px; padding: 14px 0; }
+    .notebook-spiral span { width: 8px; height: 8px; }
+    .notebook-body { padding: 16px 14px 16px 22px; }
+    .notebook-tabs { margin: -16px -14px 14px -22px; padding: 10px 14px 0 22px; }
+    .notebook-tab { padding: 7px 12px; font-size: 0.74rem; }
+
+    .modal { padding: 18px; }
+    .overlay { padding: 14px; }
+  }
 </style>
 </head>
 <body>
