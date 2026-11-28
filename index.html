@@ -386,11 +386,54 @@
   }
 
   @media (max-width: 760px) {
+    .map-wrap { min-height: 0; display: block; }
     .map-grid { height: auto; perspective: none; }
     .map-wrap svg.connectors { display: none; }
-    .map-grid { display: flex; flex-direction: column; gap: 14px; }
-    .node { position: static; transform: none !important; width: 100%; }
+    .map-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      padding-left: 26px;
+    }
+    .map-grid::before {
+      content: "";
+      position: absolute;
+      left: 10px; top: 26px; bottom: 26px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--lilac), var(--sky), var(--teal), var(--amber));
+      border-radius: 2px;
+      opacity: 0.55;
+    }
+    .node {
+      position: relative;
+      transform: none !important;
+      width: 100%;
+    }
     .node:hover { transform: translateY(-2px) !important; }
+    .node::before {
+      content: "";
+      position: absolute;
+      left: -20px; top: 22px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 2.5px solid var(--accent-soft);
+      box-shadow: 0 0 0 4px var(--bg);
+      z-index: 1;
+    }
+    .node.center {
+      width: 100%;
+      order: -1;
+      margin-bottom: 2px;
+    }
+    .node.center::before {
+      border-color: var(--accent);
+      width: 15px; height: 15px;
+      left: -21.5px; top: 24px;
+      background: radial-gradient(circle at 35% 30%, var(--accent-soft), var(--accent));
+      box-shadow: 0 0 0 4px var(--bg), 0 0 10px rgba(255,46,134,0.6);
+    }
   }
 
   /* ---------- Shared panel / card styles ---------- */
