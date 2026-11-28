@@ -3235,6 +3235,7 @@ async function sendAssistant(){
     let msg = 'Уучлаарай, одоогоор хариулж чадсангүй.';
     if(err && err.code === 'rate_limited') msg = 'Хэт олон хүсэлт илгээгдлээ — түр хүлээгээд дахин бичээрэй.';
     if(err && err.code === 'not_granted') msg = 'AI туслахыг ашиглахын тулд зөвшөөрөл хэрэгтэй байна.';
+    msg += ' [debug: ' + (err && (err.message || String(err))) + ']';
     data.assistantChat[placeholderIdx] = {role:'assistant', text: msg};
     renderAssistantMessages();
   }
@@ -3706,7 +3707,7 @@ function runWeeklyAnalysis(){
       data.assistantChat[placeholderIdx] = {role:'assistant', text: result.text};
       saveData(); renderAssistantMessages();
     }catch(err){
-      data.assistantChat[placeholderIdx] = {role:'assistant', text:'Уучлаарай, дүн шинжилгээ хийж чадсангүй.'};
+      data.assistantChat[placeholderIdx] = {role:'assistant', text:'Уучлаарай, дүн шинжилгээ хийж чадсангүй. [debug: ' + (err && (err.message || String(err))) + ']'};
       renderAssistantMessages();
     }
   })();
