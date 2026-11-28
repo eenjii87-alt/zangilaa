@@ -3154,10 +3154,26 @@ function renderTeam(){
 }
 
 /* ===================== AI ASSISTANT ===================== */
-let samplerPromise = null;
+/* Free AI backend: Cloudflare Workers AI, proxied through our own Worker's
+   /api/ai endpoint (same origin) so no API key is ever exposed client-side. */
+async function sampleViaWorkerAI(input, opts){
+  const messages = typeof input === 'string'
+    ? [{ role:'user', content: input }]
+    : input.map(m=>({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content }));
+  const res = await fetch('/api/ai', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ messages })
+  });
+  if(!res.ok){ const e = new Error('ai_failed'); e.code = res.status === 429 ? 'rate_limited' : 'ai_failed'; throw e; }
+  const json = await res.json();
+  if(json.error) throw new Error(json.error);
+  const text = json.text || 'Уучлаарай, хариу хоосон ирлээ.';
+  if(opts && opts.onText) opts.onText({ text });
+  return { text };
+}
 function getSampler(){
-  if(!samplerPromise) samplerPromise = claude.use('sample');
-  return samplerPromise;
+  return Promise.resolve(sampleViaWorkerAI);
 }
 function assistantContext(){
   const openTasks = data.tasks.filter(t=>!t.done).length;
